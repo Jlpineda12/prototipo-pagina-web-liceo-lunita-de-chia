@@ -11,7 +11,7 @@ export const SITE = {
   lang: 'es-CO',
   slogan: 'El Arte, la Educación y la Cultura son el Reflejo de un Pueblo',
   description:
-    'Colegio en Chía, Cundinamarca, con más de 25 años de trayectoria. Preescolar, primaria y bachillerato con modelo STHEAMI: ciencia, tecnología, humanidades, ingeniería, artes, matemáticas e inclusión.',
+    'Colegio en Chía, Cundinamarca, con más de 25 años de trayectoria. Preescolar, primaria y bachillerato con enfoque STHEAMI: ciencia, tecnología, humanidades, ingeniería, artes, matemáticas e inclusión.',
   foundingYears: 25,
   rector: 'Elizabet Barrera',
   phone: '+57 313 432 0295',
@@ -70,7 +70,7 @@ export const NAV: NavItem[] = [
       { label: 'Preescolar', href: '/niveles/#preescolar', desc: 'Jardín y Transición', icon: 'sparkle', theme: 'orange' },
       { label: 'Primaria', href: '/niveles/#primaria', desc: 'Primero a Quinto', icon: 'book', theme: 'green' },
       { label: 'Bachillerato', href: '/niveles/#bachillerato', desc: 'Sexto a Once', icon: 'rocket', theme: 'sky' },
-      { label: 'Modelo STHEAMI', href: '/modelo-stheami/', desc: 'Nuestro modelo pedagógico', icon: 'globe', theme: 'purple' },
+      { label: 'Enfoque STHEAMI', href: '/modelo-stheami/', desc: 'Nuestro enfoque pedagógico', icon: 'globe', theme: 'purple' },
     ],
   },
   {
@@ -105,7 +105,7 @@ export const PROFILES: { id: string; label: string; theme: Theme; icon: string; 
     tasks: [
       { label: 'Proceso de admisión', href: '/admisiones/', desc: '4 pasos sencillos', icon: 'check' },
       { label: 'Niveles y grados', href: '/niveles/', desc: 'Preescolar a Once', icon: 'book' },
-      { label: 'Modelo STHEAMI', href: '/modelo-stheami/', desc: 'Cómo aprendemos', icon: 'globe' },
+      { label: 'Enfoque STHEAMI', href: '/modelo-stheami/', desc: 'Cómo aprendemos', icon: 'globe' },
       { label: 'Agenda una visita', href: '/contacto/', desc: 'Conoce la sede', icon: 'pin' },
     ],
   },
@@ -143,7 +143,7 @@ export const PROFILES: { id: string; label: string; theme: Theme; icon: string; 
 
 /** Pasos del proceso de admisión (se muestran como "ruta" interactiva). */
 export const ADMISSION_STEPS = [
-  { title: 'Conócenos', text: 'Explora nuestro modelo STHEAMI y los niveles. Si quieres, agenda una visita a la sede por WhatsApp o teléfono.', icon: 'sparkle' },
+  { title: 'Conócenos', text: 'Explora nuestro enfoque STHEAMI y los niveles. Si quieres, agenda una visita a la sede por WhatsApp o teléfono.', icon: 'sparkle' },
   { title: 'Inscríbete en línea', text: 'Diligencia el formulario de matrícula en la plataforma SIGA con los datos del estudiante y del acudiente.', icon: 'laptop' },
   { title: 'Entrega documentos', text: 'Prepara los documentos de la lista de verificación. Puedes marcarlos aquí mismo mientras los reúnes.', icon: 'file' },
   { title: '¡Bienvenido a Lunita!', text: 'Formaliza la matrícula y recibe la información de inicio de clases, uniformes y plataformas.', icon: 'award' },
@@ -164,23 +164,22 @@ export const ADMISSION_DOCS = [
   'Fotocopia del carné de vacunas',
 ];
 
-/** Costos publicados por el colegio (año 2026). Actualice aquí los valores de cada año. */
+/** Costos 2027 publicados en SIGA (https://siga.liceolunita.edu.co/inicio/matricula/, consultado el 1-12-2026). Los mismos de la landing de matrículas. */
 export const COSTS = {
-  year: 2026,
-  form: 110000,
-  enrollment: [
-    { level: 'Preescolar', value: 674000 },
-    { level: 'Primaria', value: 714000 },
-    { level: 'Bachillerato', value: 756000 },
+  year: 2027,
+  formNew: 125000,
+  formOld: 100000,
+  /** Momento en que deja de mostrarse el 5 % de la matrícula ("pagando antes del 17 de diciembre de 2026"). */
+  earlyUntil: '2026-12-17T00:00:00-05:00',
+  levels: [
+    { name: 'Prejardín a Transición', theme: 't-orange', enroll: 745000, early: 707750, tuition: 440000, year: 3960000 },
+    { name: 'Primero a Cuarto', theme: 't-green', enroll: 790000, early: 750500, tuition: 475000, year: 4275000 },
+    { name: 'Quinto a Noveno', theme: 't-sky', enroll: 830000, early: 788500, tuition: 505000, year: 4545000 },
+    { name: 'Décimo a Undécimo', theme: 't-purple', enroll: 830000, early: 788500, tuition: 550000, year: 4950000 },
   ],
-  tuition: [
-    { level: 'Preescolar', grades: 'Jardín y Transición', value: 400000 },
-    { level: 'Primaria', grades: '1.°, 2.°, 3.° y 4.°', value: 430000 },
-    { level: 'Grados 5.° a 9.°', grades: '5.°, 6.°, 7.°, 8.° y 9.°', value: 460000 },
-    { level: 'Grados 10.° y 11.°', grades: 'Décimo y undécimo', value: 500000 },
-  ],
-  other: 1760000,
-  pending: 'grados, pruebas ICFES y PREICFES',
+  otherCash: 1746000,
+  otherInstallments: 2000000,
+  otherItems: 'Cuadernos, piscina (una vez al mes), salidas pedagógicas, materiales de clase, agenda y carné.',
 };
 
 export const SCHEDULE = {
@@ -209,11 +208,11 @@ export const TEAM = [
 ];
 
 export const FAQ = [
-  { q: '¿Qué niveles ofrece el Liceo Lunita de Chía?', a: 'Ofrecemos Preescolar (Jardín y Transición), Primaria (primero a quinto) y Bachillerato (sexto a once), con el modelo pedagógico STHEAMI.', cat: 'Admisiones' },
+  { q: '¿Qué niveles ofrece el Liceo Lunita de Chía?', a: 'Ofrecemos Preescolar (Jardín y Transición), Primaria (primero a quinto) y Bachillerato (sexto a once), con el enfoque pedagógico STHEAMI.', cat: 'Admisiones' },
   { q: '¿Cuándo son las matrículas 2027?', a: 'El proceso de matrículas 2027 está programado del 1 al 17 de diciembre de 2026 y se realiza en línea a través de la plataforma SIGA.', cat: 'Admisiones' },
-  { q: '¿Cuánto cuestan la matrícula y la pensión?', a: 'En 2026 la matrícula fue de $674.000 en preescolar, $714.000 en primaria y $756.000 en bachillerato, y la pensión mensual de $400.000 a $500.000 según el grado. El formulario cuesta $110.000. Consulta el detalle en la página de Admisiones; los valores de 2027 se confirman al momento de la matrícula.', cat: 'Admisiones' },
+  { q: '¿Cuánto cuestan la matrícula y la pensión?', a: 'En 2027 la matrícula es de $745.000 (Prejardín a Transición), $790.000 (primero a cuarto) y $830.000 (quinto a undécimo), con 5 % de descuento pagando antes del 17 de diciembre de 2026. La pensión mensual va de $440.000 a $550.000 según el grado (10 meses), con 10 % de descuento al pagar el año completo. El formulario de inscripción cuesta $125.000 para estudiantes nuevos y $100.000 para antiguos.', cat: 'Admisiones' },
   { q: '¿Cuál es el horario de clases?', a: 'La jornada de clases es de 6:45 a. m. a 3:00 p. m. Durante las matrículas atendemos en jornada continua de 8:00 a. m. a 3:00 p. m.', cat: 'Admisiones' },
-  { q: '¿Qué es el modelo STHEAMI?', a: 'Es nuestro modelo pedagógico propio que integra Ciencia, Tecnología, Humanidades, Ingeniería, Artes, Matemáticas e Inclusión en proyectos interdisciplinarios, junto con la heutagogía: el estudiante como gestor de su propio aprendizaje.', cat: 'Aprendizaje' },
+  { q: '¿Qué es el enfoque STHEAMI?', a: 'Es nuestro enfoque pedagógico propio, que integra Ciencia, Tecnología, Humanidades, Ingeniería, Artes, Matemáticas e Inclusión en proyectos interdisciplinarios, junto con la heutagogía: el estudiante como gestor de su propio aprendizaje.', cat: 'Aprendizaje' },
   { q: '¿Qué es la heutagogía?', a: 'Es el aprendizaje autodeterminado: el estudiante aprende a aprender con autonomía y responsabilidad, mientras el docente actúa como guía, mediador y orientador.', cat: 'Aprendizaje' },
   { q: '¿El colegio tiene convenios internacionales?', a: 'Sí. Contamos con un convenio de bachillerato internacional con Florida Global University, además de intercambios culturales y viajes pedagógicos para grado once.', cat: 'Aprendizaje' },
   { q: '¿Cómo accedo a la plataforma SIGA?', a: 'Ingresa desde el botón "Plataforma SIGA" en la sección Comunidad con el usuario y contraseña entregados por el colegio. Si los olvidaste, comunícate con secretaría.', cat: 'Plataformas' },

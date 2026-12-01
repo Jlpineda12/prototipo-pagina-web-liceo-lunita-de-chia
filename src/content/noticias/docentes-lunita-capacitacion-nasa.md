@@ -9,7 +9,7 @@ category: Ciencia
 legacyUrl: /estudiantes-y-docentes-del-lunita-de-chia-asisten-a-capacitacion-en-la-nasa/
 ---
 
-Después de los estudiantes, llegó el turno de los maestros. Docentes del Liceo Lunita de Chía viajaron a la **NASA, en Florida**, para recibir formación interdisciplinaria en el modelo **STEM**, en el primer viaje de académicos colombianos apoyado por el **Instituto de Astrobiología de Colombia**.
+Después de los estudiantes, llegó el turno de los maestros. Docentes del Liceo Lunita de Chía viajaron a la **NASA, en Florida**, para recibir formación interdisciplinaria en el enfoque **STEM**, en el primer viaje de académicos colombianos apoyado por el **Instituto de Astrobiología de Colombia**.
 
 La formación se hizo con ingenieros y científicos del **Centro Espacial Kennedy**, que aportaron contenido técnico y experiencias prácticas para llevar al aula.
 

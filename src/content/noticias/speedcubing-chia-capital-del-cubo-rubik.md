@@ -21,6 +21,6 @@ Entre **2016 y 2017**, el Liceo Lunita de Chía fue el **principal promotor del 
 
 Los ganadores del torneo nacional clasificaron al **Latin America Cubing Tour**, la gira de campeones mundiales por Latinoamérica. Su parada en Chía fue el **28 y 29 de junio de 2017**, con exhibiciones, competencias y encuentros con el público y los medios.
 
-![Campeón mundial armando el cubo Rubik durante el Latin America Cubing Tour en Chía](../../assets/noticias/speedcubing-chia-2017-campeon.jpg)
+![Competidor armando el cubo Rubik durante el Latin America Cubing Tour en Chía](../../assets/noticias/speedcubing-chia-2017-campeon.jpg)
 
 Para Lunita, el cubo Rubik es mucho más que un juego: es concentración, matemáticas, memoria y disciplina, las mismas habilidades que el colegio fortalece con el enfoque STHEAMI.

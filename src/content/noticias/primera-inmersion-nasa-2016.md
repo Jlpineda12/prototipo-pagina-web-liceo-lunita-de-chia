@@ -12,4 +12,4 @@ legacyUrl: /en-el-ano-2016-tuvimos-nuestra-primera-inmersion-en-el-centro-educat
 
 Dieciocho estudiantes de esa promoción tuvieron la oportunidad, y la responsabilidad, de abrirle puertas al colegio en el mundo de la educación científica y tecnológica. Allí conocieron de cerca el enfoque **STEM** (ciencia, tecnología, ingeniería y matemáticas).
 
-Al volver, lo hicimos nuestro y le sumamos tres letras: **humanidades, artes e inclusión**. Así nació **STHEAMI**, el modelo que hoy atraviesa todo el currículo, acompañado de la heutagogía: aprender porque de verdad se quiere aprender.
+Al volver, lo hicimos nuestro y le sumamos tres letras: **humanidades, artes e inclusión**. Así nació **STHEAMI**, el enfoque que hoy atraviesa todo el currículo, acompañado de la heutagogía: aprender porque de verdad se quiere aprender.

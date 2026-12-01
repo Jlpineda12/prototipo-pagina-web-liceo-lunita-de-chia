@@ -11,4 +11,4 @@ La historia del Liceo Lunita de Chía comenzó **hacia el año 2000**, en la **s
 
 Con los años, el jardín creció hasta convertirse en un colegio con preescolar, primaria y bachillerato. Presta su servicio principalmente a familias de los estratos 0 a 3, con muchos estudiantes del resguardo indígena de Chía.
 
-En 2012 graduó a su primera promoción. Desde entonces, Lunita ha llevado a sus estudiantes a la NASA, ha creado su propio modelo pedagógico, STHEAMI, y ha organizado eventos como el Festival Internacional de Bandas «Ciudad de la Luna» y el NASA Space Apps Challenge en Chía.
+En 2012 graduó a su primera promoción. Desde entonces, Lunita ha llevado a sus estudiantes a la NASA, ha creado su propio enfoque pedagógico, STHEAMI, y ha organizado eventos como el Festival Internacional de Bandas «Ciudad de la Luna» y el NASA Space Apps Challenge en Chía.

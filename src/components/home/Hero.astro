@@ -1,77 +1,41 @@
 ---
 /**
- * Hero centrado (inspirado en la estructura de SuperHi, con la esencia Lunita):
+ * Hero centrado, con la esencia Lunita:
  *  - Lunita (SVG animado) arriba: se dibuja al entrar, reacciona al cursor y salta cada vez que cambia la palabra.
- *  - Titular grande con palabra rotativa en "sticker" de color (luz propia · ciencia · arte · música · valores).
- *  - Fondo claro y sencillo con figuras planas del mundo Lunita (luna, planeta, cerro, estrella, rombo muisca,
- *    sol) que se asoman por los bordes, flotan, siguen el cursor (paralaje) y se abren al hacer scroll.
- *  - Botones sticker del sitio. Solo transform/opacity; todo se pausa fuera de pantalla y respeta reduced-motion.
+ *  - Titular grande con palabra rotativa: luz propia y las siete palabras de STHEAMI.
+ *  - Siete objetos STHEAMI en el estilo de Lunita. Se encienden los que nombra la palabra ("luz propia" los enciende todos).
+ *    En pantallas grandes los anima Rive (src/scripts/hero-rive.ts); el SVG con CSS es la base y el respaldo.
+ *  - Todo se pausa fuera de pantalla y respeta reduced-motion.
  */
 import Lunita from '../brand/Lunita.astro';
 import Icon from '../Icon.astro';
+import { OBJ_KINDS, pageObjects } from '@/data/hero-objects';
 
 const WORDS = [
-  { t: 'luz propia', c: '#ffc800', d: '#e5a400', fg: '#0f1747' },
-  { t: 'ciencia', c: '#1cb0f6', d: '#1899d6', fg: '#fff' },
-  { t: 'arte', c: '#ff86d0', d: '#e266b3', fg: '#fff' },
-  { t: 'música', c: '#ce82ff', d: '#a568cc', fg: '#fff' },
-  { t: 'valores', c: '#58cc02', d: '#46a302', fg: '#fff' },
+  { t: 'luz propia', k: 'all', c: '#ffc800', d: '#e5a400', fg: '#0f1747' },
+  { t: 'ciencia', k: 'ciencia', c: '#1cb0f6', d: '#1899d6', fg: '#fff' },
+  { t: 'tecnología', k: 'tecnologia', c: '#ce82ff', d: '#a568cc', fg: '#fff' },
+  { t: 'humanidades', k: 'humanidades', c: '#ff9600', d: '#e08600', fg: '#fff' },
+  { t: 'ingeniería', k: 'ingenieria', c: '#58cc02', d: '#46a302', fg: '#fff' },
+  { t: 'arte', k: 'artes', c: '#ff86d0', d: '#e266b3', fg: '#fff' },
+  { t: 'matemáticas', k: 'matematicas', c: '#ffc800', d: '#e5a400', fg: '#0f1747' },
+  { t: 'inclusión', k: 'inclusion', c: '#ff4b4b', d: '#ea2b2b', fg: '#fff' },
 ];
-
-// Figuras: color, sombra, profundidad de paralaje y dirección al hacer scroll (x, y, giro)
-const SHAPES = [
-  { k: 'moon', c: '#ffc800', d: '#e5a400', z: 1.2, dir: [-1, -0.6, -1] },
-  { k: 'planet', c: '#1cb0f6', d: '#1899d6', z: 0.8, dir: [1, -0.7, 1] },
-  { k: 'hill', c: '#58cc02', d: '#46a302', z: 0.6, dir: [-1, 0.2, 1] },
-  { k: 'star', c: '#303296', d: '#22246f', z: 1, dir: [-0.6, 1, -1] },
-  { k: 'rombo', c: '#ff9600', d: '#e08600', z: 0.7, dir: [1, 0.1, -1] },
-  { k: 'sun', c: '#ce82ff', d: '#a568cc', z: 1.1, dir: [0.7, 1, 1] },
-];
-const star = (cx: number, cy: number, R: number, r: number, n = 5) =>
-  Array.from({ length: n * 2 }, (_, i) => {
-    const a = ((-90 + (i * 180) / n) * Math.PI) / 180, rr = i % 2 ? r : R;
-    return `${i ? 'L' : 'M'}${(cx + rr * Math.cos(a)).toFixed(1)} ${(cy + rr * Math.sin(a)).toFixed(1)}`;
-  }).join('') + 'Z';
-const PATHS: Record<string, string> = {
-  moon: 'M126 18A84 84 0 1 0 184 140A68 68 0 0 1 126 18Z',
-  hill: 'M22 168 L84 62 Q100 36 116 62 L178 168 Z',
-  star: star(100, 104, 84, 40),
-  sun: star(100, 100, 88, 62, 12),
-  rombo: 'M100 12 L188 100 L100 188 L12 100 Z',
+const DRAW = pageObjects();
+// Profundidad de paralaje y dirección al hacer scroll (x, y, giro)
+const PLACE: Record<string, { z: number; dir: number[] }> = {
+  ciencia: { z: 1.1, dir: [-1, -0.6, -0.6] }, tecnologia: { z: 0.9, dir: [1, -0.6, 0.6] }, humanidades: { z: 1, dir: [-0.8, 0.8, -0.5] },
+  ingenieria: { z: 0.7, dir: [1, 0.1, 0.8] }, artes: { z: 0.7, dir: [-1, 0.1, -0.6] }, matematicas: { z: 1, dir: [0.8, 0.8, 0.5] }, inclusion: { z: 0.8, dir: [-0.4, -1, -0.4] },
 };
 ---
 
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="shapes" aria-hidden="true">
-    {SHAPES.map((s, i) => (
-      <div class={`shape s-${s.k}`} data-shape data-z={s.z} data-dir={s.dir.join(',')} style={`--i:${i}`}>
-        <div class="pop">
-          <svg viewBox="0 0 200 200" style={`--c:${s.c}; --cd:${s.d}`}>
-            {s.k === 'planet' ? (
-              <>
-                <circle cx="100" cy="110" r="62" fill="var(--cd)" />
-                <circle cx="100" cy="100" r="62" fill="var(--c)" />
-                <circle cx="78" cy="80" r="12" fill="#fff" opacity=".35" />
-                <ellipse cx="100" cy="104" rx="96" ry="26" fill="none" stroke="var(--cd)" stroke-width="12" transform="rotate(-16 100 104)" />
-              </>
-            ) : s.k === 'rombo' ? (
-              <>
-                <path d={PATHS.rombo} transform="translate(0 10)" fill="var(--cd)" stroke="var(--cd)" stroke-width="16" stroke-linejoin="round" />
-                <path d={PATHS.rombo} fill="var(--c)" stroke="var(--c)" stroke-width="16" stroke-linejoin="round" />
-                <path d="M100 58 L142 100 L100 142 L58 100 Z" fill="#fff" opacity=".9" />
-                <path d="M100 84 L116 100 L100 116 L84 100 Z" fill="var(--c)" />
-              </>
-            ) : (
-              <>
-                <path d={PATHS[s.k]} transform="translate(0 10)" fill="var(--cd)" stroke="var(--cd)" stroke-width="14" stroke-linejoin="round" />
-                <path d={PATHS[s.k]} fill="var(--c)" stroke="var(--c)" stroke-width="14" stroke-linejoin="round" />
-                {s.k === 'moon' && <circle cx="66" cy="70" r="10" fill="#fff" opacity=".35" />}
-                {s.k === 'hill' && <path d="M84 62 Q100 36 116 62 L108 76 L100 68 L92 78 Z" fill="#fff" />}
-                {s.k === 'sun' && <circle cx="100" cy="100" r="36" fill="#fff" opacity=".9" />}
-              </>
-            )}
-          </svg>
-        </div>
+    {OBJ_KINDS.map((k, i) => (
+      <div class={`shape s-${k}`} data-shape data-z={PLACE[k].z} data-dir={PLACE[k].dir.join(',')} style={`--i:${i}`}>
+        <div class="pop"><div class="float">
+          <div class="obj on" data-obj={k}><svg viewBox="0 0 240 240"><g transform="translate(120 120)" set:html={DRAW[k].replace(/ id="/g, ' class="')} /></svg></div>
+        </div></div>
       </div>
     ))}
   </div>
@@ -89,7 +53,7 @@ const PATHS: Record<string, string> = {
         <span class="sat ring" style="--r:510; --t:80s; --c:var(--sky); --z:22px; --a0:-90deg; --dir:reverse"><i></i></span>
         <span class="sat" style="--r:680; --t:120s; --c:#58cc02; --z:12px; --a0:180deg"><i></i></span>
       </div>
-      <span class="glow" aria-hidden="true"></span>
+      <span class="halo" aria-hidden="true"></span>
       <Lunita size={310} pose="hola" class="hero-luni" intro label="Lunita, la mascota del Liceo Lunita de Chía" />
     </div>
 
@@ -97,12 +61,12 @@ const PATHS: Record<string, string> = {
       <span class="sr-only">Liceo Lunita de Chía, colegio en Chía: </span>
       <span class="l1">Donde cada estudiante</span>
       <span class="l2">brilla con <span class="rot" data-rot aria-hidden="true">{WORDS.map((w, i) => (
-        <span class:list={['word', { on: i === 0 }]} style={`--wc:${w.c}; --wd:${w.d}; --wf:${w.fg}`}>{w.t}</span>
+        <span class:list={['word', { on: i === 0 }]} data-k={w.k} style={`--wc:${w.c}; --wd:${w.d}; --wf:${w.fg}`}>{w.t}</span>
       ))}</span><span class="sr-only">luz propia</span></span>
     </h1>
 
     <p class="lead">
-      Preescolar, primaria y bachillerato en Chía con el modelo <strong>STHEAMI</strong>.
+      Preescolar, primaria y bachillerato en Chía con el enfoque <strong>STHEAMI</strong>.
       Más de <strong><span data-count="180">180</span> bachilleres</strong> graduados en <strong>12 promociones</strong>.
     </p>
 
@@ -114,6 +78,7 @@ const PATHS: Record<string, string> = {
 </section>
 
 <script>
+  import { initHeroRive } from '@/scripts/hero-rive';
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (hero) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -125,6 +90,22 @@ const PATHS: Record<string, string> = {
     const words = [...rot.querySelectorAll<HTMLElement>('.word')];
     let w = 0, wTimer = 0, visible = true, cycles = 0, hold = false;
     const MAX_CYCLES = 2; // se detiene en "luz propia" tras dos vueltas (WCAG 2.2.2)
+    /* ---------- Objetos: se encienden los que nombra la palabra ---------- */
+    const objs = [...hero.querySelectorAll<HTMLElement>('[data-obj]')];
+    const setOn = (el: HTMLElement, on: boolean) => {
+      if (el.classList.contains('on') === on) return;
+      el.classList.toggle('on', on);
+      (el as any).__light?.(on);
+    };
+    let lights: number[] = [];
+    const light = () => {
+      lights.forEach(clearTimeout); lights = [];
+      const k = words[w].dataset.k;
+      objs.forEach((el, i) => {
+        if (k === 'all') lights.push(window.setTimeout(() => setOn(el, true), i * 90));
+        else setOn(el, el.dataset.obj === k);
+      });
+    };
     const fit = () => { rot.style.width = `${words[w].offsetWidth}px`; };
     const jump = () => {
       const api = (luni as any)?.__lunita;
@@ -136,9 +117,13 @@ const PATHS: Record<string, string> = {
       old.classList.remove('on'); old.classList.add('out');
       setTimeout(() => old.classList.remove('out'), 500);
       w = (w + 1) % words.length;
-      if (w === 0 && ++cycles >= MAX_CYCLES) clearInterval(wTimer);
+      if (w === 0 && ++cycles >= MAX_CYCLES) {
+        clearInterval(wTimer);
+        setTimeout(() => { hero.classList.add('is-done'); objs.forEach((el) => (el as any).__rest?.()); }, 9000); // todo encendido y quieto
+      }
       words[w].classList.add('on');
       fit();
+      light();
       jump();
     };
     const loop = () => { clearInterval(wTimer); if (!reduce && visible && !hold && cycles < MAX_CYCLES && !document.hidden) wTimer = window.setInterval(next, 2600); };
@@ -146,6 +131,7 @@ const PATHS: Record<string, string> = {
     title.addEventListener('pointerenter', () => { hold = true; loop(); });
     title.addEventListener('pointerleave', () => { hold = false; loop(); });
     fit();
+    light();
     document.fonts?.ready.then(fit);
     addEventListener('resize', fit);
 
@@ -178,6 +164,7 @@ const PATHS: Record<string, string> = {
       loop(); if (visible) kick();
     }).observe(hero);
     document.addEventListener('visibilitychange', loop);
+    initHeroRive(hero);
   }
 </script>
 
@@ -207,30 +194,59 @@ const PATHS: Record<string, string> = {
   @keyframes orbit { to { transform: rotate(360deg); } }
   .is-off .sat { animation-play-state: paused; }
 
-  /* ---------- Figuras ---------- */
+  /* ---------- Objetos STHEAMI ---------- */
   .shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-  .shape { position: absolute; will-change: transform; }
-  .shape svg { display: block; width: 100%; height: auto; overflow: visible; animation: float 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1.3s); }
+  .shape { position: absolute; width: var(--w); will-change: transform; }
+  .obj { position: relative; aspect-ratio: 1; }
+  .obj svg, .obj :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .obj { opacity: 0.6; transition: opacity 0.4s, scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .obj.on { opacity: 1; scale: 1.08; }
+  .obj :global([class^='c_']), .obj :global(.glow) { opacity: 0; transition: opacity 0.4s; }
+  .obj.on :global([class^='c_']), .obj.on :global(.glow) { opacity: 1; }
+  .obj :global(canvas) { opacity: 0; }
+  .obj:global(.rive) svg { visibility: hidden; }
+  .obj:global(.rive) :global(canvas) { opacity: 1; }
   .pop { transform-origin: center; }
-  :global(.js) .pop { transform: scale(0) rotate(-30deg); animation: pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: calc(var(--i) * 90ms + 200ms); }
+  :global(.js) .pop { transform: scale(0) rotate(-20deg); animation: pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: calc(var(--i) * 80ms + 200ms); }
   @keyframes pop { to { transform: none; } }
-  @keyframes float { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(4deg); } }
-  .is-off .shape svg { animation-play-state: paused; }
+  .float { animation: float 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1.3s); }
+  @keyframes float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+  .is-off .float { animation-play-state: paused; }
 
-  .s-moon   { left: -3%;  top: 9%;     width: clamp(150px, 21vw, 330px); rotate: -12deg; }
-  .s-planet { right: -4%; top: 6%;     width: clamp(150px, 21vw, 320px); }
-  .s-hill   { left: -5%;  top: 52%;    width: clamp(130px, 17vw, 270px); }
-  .s-star   { left: 8%;   bottom: 14%; width: clamp(120px, 15vw, 240px); rotate: 10deg; }
-  .s-rombo  { right: 4%;  top: 48%;    width: clamp(100px, 12vw, 190px); rotate: 8deg; }
-  .s-sun    { right: -3%; bottom: 8%; width: clamp(140px, 19vw, 290px); }
+  /* Movimiento de respaldo (sin Rive): solo el objeto encendido */
+  .obj :global([class^='m_']) { transform-box: view-box; transform-origin: 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    .obj.on:not(:global(.rive)) svg { animation: lit 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .obj.on:not(:global(.rive)) :global(:is(.m_core, .m_star, .m_n0, .m_n1, .m_n2, .m_n3, .m_d0, .m_d1, .m_d2, .m_d3, .m_e0, .m_e1, .m_e2)) { animation: beat 2s ease-in-out infinite; }
+    .obj.on:not(:global(.rive)) :global(:is(.m_n1, .m_d1, .m_e1)) { animation-delay: -0.5s; }
+    .obj.on:not(:global(.rive)) :global(:is(.m_n2, .m_d2, .m_e2)) { animation-delay: -1s; }
+    .obj.on:not(:global(.rive)) :global(:is(.m_n3, .m_d3)) { animation-delay: -1.5s; }
+    .obj.on:not(:global(.rive)) :global(.m_big) { animation: spin 18s linear infinite; }
+    .obj.on:not(:global(.rive)) :global(.m_small) { animation: spin 11s linear infinite reverse; }
+    .obj.on:not(:global(.rive)) :global(:is(.m_brush, .m_legL, .m_ring)) { animation: wag 2.4s ease-in-out infinite; }
+    .obj.on:not(:global(.rive)) :global(.m_legR) { animation: wag 2.4s ease-in-out infinite reverse; }
+  }
+  .is-done .float, .is-off .obj :global(*), .is-done .obj :global(*) { animation-play-state: paused !important; }
+  @keyframes lit { 0% { transform: scale(0.94); } 45% { transform: scale(1.1) rotate(-3deg); } 100% { transform: none; } }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes wag { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+
+  .s-ciencia     { --w: clamp(130px, 14vw, 220px); left: 5%;    top: 13%; }
+  .s-tecnologia  { --w: clamp(130px, 14vw, 220px); right: 5%;   top: 13%; }
+  .s-artes       { --w: clamp(115px, 12vw, 190px); left: 1%; top: 45%; }
+  .s-ingenieria  { --w: clamp(115px, 12vw, 190px); right: 1%; top: 45%; }
+  .s-humanidades { --w: clamp(125px, 13vw, 205px); left: 9%;    bottom: 10%; }
+  .s-matematicas { --w: clamp(125px, 13vw, 205px); right: 9%;   bottom: 10%; }
+  .s-inclusion   { --w: clamp(105px, 10.5vw, 165px); left: 24%; top: 9%; }
 
   /* ---------- Contenido centrado ---------- */
-  .center { position: relative; text-align: center; display: grid; justify-items: center; max-width: 900px; }
+  .center { position: relative; text-align: center; display: grid; justify-items: center; max-width: 1080px; }
   .luni-wrap { position: relative; width: clamp(185px, 22vw, 310px); margin-bottom: -0.2rem; }
-  .glow { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgb(255 200 0 / 0.45), transparent 68%); filter: blur(6px); }
+  .halo { position: absolute; inset: 8%; border-radius: 50%; background: radial-gradient(circle, rgb(255 200 0 / 0.45), transparent 68%); filter: blur(6px); }
   :global(.hero-luni) { position: relative; width: 100%; height: auto; cursor: pointer; }
   /* La entrada de Lunita la hace su propio SVG (animación intro); aquí solo se enciende el halo */
-  :global(.js) .glow { animation: glow-in 1.1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  :global(.js) .halo { animation: glow-in 1.1s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both; }
   @keyframes glow-in { from { opacity: 0; transform: scale(0.2); } }
 
   .title { margin: 0 0 1.2rem; color: var(--navy); font-size: clamp(2.5rem, 1.1rem + 5vw, 5.3rem); font-weight: 900; letter-spacing: -0.045em; line-height: 1.02; }
@@ -254,23 +270,26 @@ const PATHS: Record<string, string> = {
 
   /* ---------- Responsive ---------- */
   @media (max-width: 900px) {
-    .s-hill, .s-rombo { display: none; }
-    .s-moon { top: 7%; left: -12%; width: 34vw; }
-    .s-planet { top: 9%; right: -12%; width: 34vw; }
-    .s-star { left: -6%; bottom: 4%; width: 28vw; }
-    .s-sun { right: -10%; bottom: 2%; width: 32vw; }
+    .hero { padding-bottom: 17rem !important; }
+    .s-ciencia, .s-tecnologia { --w: min(19vw, 130px); top: calc(var(--header-h) + 1.6rem); }
+    .s-ciencia { left: 4%; } .s-tecnologia { right: 4%; }
+    .s-artes, .s-ingenieria { --w: min(16vw, 112px); top: calc(var(--header-h) + 1.6rem + min(19vw, 120px)); }
+    .s-artes { left: 13%; } .s-ingenieria { right: 13%; }
+    .s-humanidades, .s-inclusion, .s-matematicas { --w: min(19vw, 130px); top: auto; bottom: 9.4rem; }
+    .s-humanidades { left: 12%; } .s-matematicas { right: 12%; }
+    .s-inclusion { left: calc(50% - min(19vw, 130px) / 2); bottom: 8.6rem; }
   }
   @media (max-width: 560px) {
-    .hero { min-height: 0; padding-top: calc(var(--header-h) + 1.6rem) !important; padding-bottom: 10rem !important; }
+    .hero { min-height: 0; padding-top: calc(var(--header-h) + 1.6rem) !important; padding-bottom: 14.5rem !important; }
     .title { font-size: clamp(2.2rem, 10.5vw, 2.9rem); }
+    .rot { display: grid; width: fit-content; margin-inline: auto; margin-top: 0.12em; }
     .lead { font-size: 1rem; }
     .ctas { width: 100%; }
     .ctas .btn { flex: 1 1 100%; }
-    .s-moon { top: 9%; width: 30vw; } .s-planet { top: 11%; width: 30vw; }
-    .s-star, .s-sun { bottom: 1%; }
+    .s-humanidades, .s-matematicas { bottom: 8.2rem; } .s-inclusion { bottom: 7.6rem; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .shape svg, .sat, :global(.js) .sat i, :global(.js) .orb, :global(.js) .pop, :global(.js) .glow, :global(.js) .l1, :global(.js) .l2, :global(.js) .lead, :global(.js) .ctas { animation: none !important; opacity: 1; transform: none; }
+    .float, .sat, :global(.js) .sat i, :global(.js) .orb, :global(.js) .pop, :global(.js) .halo, :global(.js) .l1, :global(.js) .l2, :global(.js) .lead, :global(.js) .ctas { animation: none !important; opacity: 1; transform: none; }
     :global(.js) .orb:not(.dash) { stroke-dashoffset: 0; }
   }
 </style>

@@ -12,4 +12,4 @@ El **10 de diciembre de 2018**, el Liceo Lunita de Chía participó en la **Mara
 
 Más de 40 niños, niñas y jóvenes de Facatativá, Chía, Madrid y Mosquera armaron una **máquina robotizada para seleccionar botellas de reciclaje**, guiados por ingenieros profesionales sobre la plataforma **Arduino**.
 
-La jornada fomentó el trabajo en equipo, el buen uso de la tecnología y la metodología STEM. Fue uno de los primeros pasos del colegio en la robótica competitiva, que años después daría paso a los equipos **LunaBotics**.
+La jornada fomentó el trabajo en equipo, el buen uso de la tecnología y el enfoque STEM. Fue uno de los primeros pasos del colegio en la robótica competitiva, que años después daría paso a los equipos **LunaBotics**.

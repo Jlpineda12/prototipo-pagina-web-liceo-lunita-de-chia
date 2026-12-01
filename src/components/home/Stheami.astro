@@ -1,5 +1,5 @@
 ---
-/** Modelo STHEAMI interactivo: 7 burbujas de color (una por componente) que orbitan a Lunita. */
+/** Enfoque STHEAMI interactivo: 7 burbujas de color (una por componente) que orbitan a Lunita. */
 import { STHEAMI } from '@/data/site';
 import Lunita from '../brand/Lunita.astro';
 import Icon from '../Icon.astro';
@@ -10,7 +10,7 @@ const { compact = false } = Astro.props;
 <section class="section stheami block block-navy" id="descubre" aria-labelledby="stheami-title">
   <div class="wrap layout">
     <div>
-      <p class="kicker"><span class="dot"></span>Modelo pedagógico propio</p>
+      <p class="kicker"><span class="dot"></span>Enfoque pedagógico propio</p>
       <h2 id="stheami-title">Siete mundos, <span class="hl">un universo</span> de aprendizaje</h2>
       <p class="intro">
         STHEAMI integra siete áreas en proyectos interdisciplinarios. Con la <strong>heutagogía</strong>, cada estudiante se convierte en gestor de su
@@ -29,14 +29,14 @@ const { compact = false } = Astro.props;
           ))
         }
       </div>
-      {!compact && <a class="link" href="/modelo-stheami/">Conoce el modelo completo <Icon name="arrow" /></a>}
+      {!compact && <a class="link" href="/modelo-stheami/">Conoce el enfoque completo <Icon name="arrow" /></a>}
     </div>
 
     <div class="system" data-system style={`--sel:${STHEAMI[0].color}`}>
       <div class="ring r1" aria-hidden="true"></div>
       <div class="ring r2" aria-hidden="true"></div>
       <div class="core"><Lunita size={170} pose="base" track={false} label="Lunita en el centro del universo STHEAMI" /></div>
-      <ul class="planets" role="tablist" aria-label="Componentes del modelo STHEAMI">
+      <ul class="planets" role="tablist" aria-label="Componentes del enfoque STHEAMI">
         {
           STHEAMI.map((s, i) => (
             <li role="presentation" style={`--a:${(360 / STHEAMI.length) * i}deg; --c:${s.color}`}>

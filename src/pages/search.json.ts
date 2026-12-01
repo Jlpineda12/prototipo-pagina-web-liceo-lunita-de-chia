@@ -22,7 +22,7 @@ export const GET: APIRoute = async () => {
     for (const c of n.children ?? []) items.push({ t: c.label, d: c.desc ?? '', u: c.href, c: n.label });
   }
   for (const l of LEVELS) items.push({ t: l.name, d: `${l.grades}. ${l.text}`, u: `/niveles/#${l.id}`, c: 'Niveles', k: 'grado curso' });
-  for (const s of STHEAMI) items.push({ t: `${s.name} (STHEAMI)`, d: s.text, u: '/modelo-stheami/', c: 'Modelo STHEAMI' });
+  for (const s of STHEAMI) items.push({ t: `${s.name} (STHEAMI)`, d: s.text, u: '/modelo-stheami/', c: 'Enfoque STHEAMI' });
   for (const r of RETOS) items.push({ t: `Reto ${r.n}: ${r.title}`, d: r.items[0] ?? '', u: '/retos-2026/', c: 'Retos 2026' });
   items.push({ t: `Costos y horarios ${COSTS.year}`, d: 'Matrícula, pensión, formulario y otros costos; horario de clases y de matrículas', u: '/admisiones/#costos', c: 'Admisiones', k: 'precio valor pension matricula costo horario jornada' });
   items.push({ t: 'Nuestra historia año por año', d: 'Línea de tiempo con los hitos del colegio: viajes, ciencia, bandas, competencias y reconocimientos', u: '/noticias/historia/', c: 'Noticias', k: 'historia trayectoria linea de tiempo logros viajes convenios nasa' });

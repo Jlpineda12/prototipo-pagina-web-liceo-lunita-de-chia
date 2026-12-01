@@ -1,6 +1,6 @@
 ---
 title: "Michio Kaku visita el Liceo Lunita de Chía"
-description: "El 13 de octubre de 2023, el físico Michio Kaku dialogó con maestros y rectores en Lunita, recorrió el colegio y firmó el pacto por la educación científica."
+description: "El 13 de octubre de 2023, el físico Michio Kaku dialogó con maestros y rectores en Lunita, recorrió el colegio y compartió con los estudiantes."
 date: 2023-10-13
 cover: ../../assets/noticias/michio-kaku-en-lunita.jpg
 coverAlt: "El físico Michio Kaku con estudiantes y docentes del Liceo Lunita de Chía"
@@ -21,11 +21,11 @@ El doctor Kaku estuvo en Colombia **del 12 al 15 de octubre de 2023**, en una gi
 
 ## Lunita se vistió de ciencia
 
-Durante semanas, toda la comunidad se preparó para recibirlo. Los estudiantes trabajaron cerca de dos semanas en una **feria de ciencia** para mostrarle sus proyectos, y el colegio entero se transformó: cohetes, planetas y decoración espacial en cada rincón.
+Durante semanas, toda la comunidad se preparó para recibirlo. Los estudiantes trabajaron cerca de dos semanas en una **feria de ciencia** para mostrarle sus proyectos, y el colegio entero se vistió de ciencia.
 
 ![El Liceo Lunita de Chía decorado con un cohete de la NASA para la visita de Michio Kaku](../../assets/noticias/michio-kaku-lunita-se-viste-de-ciencia.jpg)
 
-El doctor Kaku **recorrió los corredores del colegio, compartió con los estudiantes** y conoció de cerca el enfoque STHEAMI. Ese día, desde Lunita, se firmó el **gran pacto nacional por la educación científica**, abierto a maestros y rectores de todo el país.
+El doctor Kaku **recorrió los corredores del colegio, compartió con los estudiantes** y conoció de cerca el enfoque STHEAMI. Para ese día se convocó desde Lunita la firma del **gran pacto nacional por la educación científica**, abierto a maestros y rectores de todo el país.
 
 ## Un día que marcó la historia
 

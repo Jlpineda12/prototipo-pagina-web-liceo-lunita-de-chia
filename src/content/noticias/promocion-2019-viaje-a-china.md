@@ -13,4 +13,4 @@ En **2019**, el sueño de la promoción fue **China**. Durante el año, los estu
 
 Antes de partir, la promoción presentó en el colegio la muestra **«Prom 2019 China»**. Con trajes tradicionales, banderas, faroles y abanicos, compartieron con todo el colegio lo que habían investigado sobre la cultura china. La consigna era clara: «Un sueño más para Lunita, ya casi llegamos a China».
 
-China es uno de los destinos del proyecto de **viajes pedagógicos internacionales de grado once**, junto a Canadá, Estados Unidos, Cuba y varios países de Europa. Según la revista *Semana*, en un viaje a China la rectora y su equipo encontraron una nueva inspiración para el modelo pedagógico: la inclusión como eje transversal, la «I» de STHEAMI.
+China es uno de los destinos del proyecto de **viajes pedagógicos internacionales de grado once**, junto a Canadá, Estados Unidos, Cuba y varios países de Europa. Según la revista *Semana*, en un viaje a China la rectora y su equipo encontraron una nueva inspiración para el enfoque pedagógico: la inclusión como eje transversal, la «I» de STHEAMI.

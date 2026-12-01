@@ -37,7 +37,7 @@ const valores: [string, string, string][] = [
 ];
 const toc = [['historia', 'Historia', 't-blue'], ['nombre', 'Nuestro nombre', 't-yellow'], ['mision', 'Misión y visión', 't-sky'], ['equipo', 'Equipo', 't-green'], ['valores', 'Valores', 't-red'], ['fines', 'Fines educativos', 't-green'], ['simbolos', 'Símbolos', 't-purple'], ['himno', 'Himno', 't-blue'], ['logros', 'Logros', 't-orange'], ['/retos-2026/', 'Retos 2026', 't-yellow']];
 const highlights = [
-  ['Modelo propio STHEAMI', 'Proyectos interdisciplinarios y heutagogía: el estudiante gestiona su propio aprendizaje.', 'globe', 't-purple'],
+  ['Enfoque propio STHEAMI', 'Proyectos interdisciplinarios y heutagogía: el estudiante gestiona su propio aprendizaje.', 'globe', 't-purple'],
   ['Resultados destacados', 'Primeros lugares municipales en Pruebas Saber, con reconocimientos departamentales y nacionales.', 'award', 't-yellow'],
   ['Bienestar socioemocional', 'Equipo de psicología, fonoaudiología, terapias de lenguaje y físicas, y apoyo a la inclusión.', 'heart', 't-red'],
   ['El mundo como aula', 'Viajes pedagógicos internacionales para grado once que fortalecen su proyecto de vida.', 'rocket', 't-sky'],
@@ -210,7 +210,7 @@ const highlights = [
 
   <section class="section bg-cloud" id="logros" aria-labelledby="h-logros">
     <div class="wrap">
-      <div class="section-head"><p class="kicker" style="color:var(--orange-ink)"><span class="dot"></span>Logros y reconocimientos</p><h2 id="h-logros">Una trayectoria <span class="hl">reconocida</span></h2><p>Nominaciones al Premio Compartir al Mejor Rector, reconocimientos de la Secretaría de Educación de Chía y un modelo destacado por su impacto social.</p></div>
+      <div class="section-head"><p class="kicker" style="color:var(--orange-ink)"><span class="dot"></span>Logros y reconocimientos</p><h2 id="h-logros">Una trayectoria <span class="hl">reconocida</span></h2><p>Nominaciones al Premio Compartir al Mejor Rector, reconocimientos de la Secretaría de Educación de Chía y un enfoque destacado por su impacto social.</p></div>
       <ol class="achv">
         {ACHIEVEMENTS.map((a, i) => <li class="card" data-reveal style={`--d:${i % 3}`}><span class="yr">{a.year}</span><div><h3>{a.title}</h3><p>{a.org}</p></div></li>)}
       </ol>

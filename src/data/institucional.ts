@@ -19,7 +19,7 @@ export const FINES: string[] = [
   "La estimulación hacia el estudio de una segunda lengua (inglés-francés) como herramienta básica para acceder a un mundo profesional de mejor calidad y proyección.",
   "La formación para la promoción y preservación de la salud y la higiene, la prevención integral de problemas socialmente relevantes, la educación física, la recreación, el deporte y la utilización adecuada del tiempo libre",
   "La promoción en la persona y en la sociedad de la capacidad para crear, investigar, adoptar la tecnología que se requiere en los procesos de desarrollo del país y le permita al educando ingresar al sector productivo.",
-  "La formación en diferentes modalidades (presencial, alternancia o virtual), articulada a un enfoque de gestión integral del riesgo, promoción de la salud y bienestar escolar, que garantice entornos seguros, resilientes y protectores para toda la comunidad educativa, en coherencia con el modelo STHEAMI."
+  "La formación en diferentes modalidades (presencial, alternancia o virtual), articulada a un enfoque de gestión integral del riesgo, promoción de la salud y bienestar escolar, que garantice entornos seguros, resilientes y protectores para toda la comunidad educativa, en coherencia con el enfoque STHEAMI."
 ];
 
 export const HIMNO = {
@@ -79,10 +79,10 @@ export const RETO_CATS: Record<string, { label: string; theme: Theme; icon: stri
 export const RETOS: { n: number; title: string; items: string[]; cat: string }[] = [
  {
   "n": 1,
-  "title": "Fortalecer el Modelo pedagógico STHEAMI",
+  "title": "Fortalecer el Enfoque pedagógico STHEAMI",
   "items": [
-   "Estrechar lazos con instituciones educativas de Asia, Europa y Norte América para el conocimiento y aplicación del modelo STHEAMI.",
-   "Coordinar y realizar la conmemoración de los «26 Años de Educación Aeroespacial» del Liceo Lunita, destacando su labor como líder en la comunidad y en el ámbito educativo, así como su papel pionero en la implementación de modelos pedagógicos innovadores como STHEAMI."
+   "Estrechar lazos con instituciones educativas de Asia, Europa y Norte América para el conocimiento y aplicación del enfoque STHEAMI.",
+   "Coordinar y realizar la conmemoración de los «26 Años de Educación Aeroespacial» del Liceo Lunita, destacando su labor como líder en la comunidad y en el ámbito educativo, así como su papel pionero en la implementación de enfoques pedagógicos innovadores como STHEAMI."
   ],
   "cat": "stheami"
  },

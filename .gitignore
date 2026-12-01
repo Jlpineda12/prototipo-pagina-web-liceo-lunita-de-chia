@@ -22,3 +22,10 @@ Thumbs.db
 docs/
 Mascota.PNG
 NuevaPersonajeSitioweb.psd
+
+# Objetos STHEAMI (Rive): archivos generados
+assets/objetos-stheami/*.svg
+assets/objetos-stheami/*.riv
+assets/objetos-stheami/sid
+assets/objetos-stheami/*.json
+__pycache__/
