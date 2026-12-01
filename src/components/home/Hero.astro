@@ -5,7 +5,7 @@
  *  - Titular grande con palabra rotativa: luz propia y las siete palabras de STHEAMI.
  *  - Siete objetos STHEAMI en el estilo de Lunita. Se encienden los que nombra la palabra ("luz propia" los enciende todos).
  *    Se animan con SVG y CSS: solo se mueve el objeto encendido.
- *  - Todo se pausa con el botón de pausa (WCAG 2.2.2), fuera de pantalla, y respeta reduced-motion.
+ *  - Todo se pausa fuera de pantalla y respeta reduced-motion.
  */
 import Lunita from '../brand/Lunita.astro';
 import Icon from '../Icon.astro';
@@ -73,9 +73,6 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     <div class="ctas">
       <a class="btn" href="/admisiones/">Matrículas 2027 <Icon name="arrow" /></a>
       <a class="btn blue" href="/el-cole/">Conoce el colegio</a>
-      <button type="button" class="pause" data-pause aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones" hidden>
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="p1" d="M8 5.5v13M16 5.5v13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" /><path class="p2" d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
-      </button>
     </div>
   </div>
 </section>
@@ -90,7 +87,7 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     /* ---------- Palabra rotativa + Lunita salta en cada cambio ---------- */
     const rot = hero.querySelector<HTMLElement>('[data-rot]')!;
     const words = [...rot.querySelectorAll<HTMLElement>('.word')];
-    let w = 0, wTimer = 0, visible = true, paused = false;
+    let w = 0, wTimer = 0, visible = true;
     /* ---------- Objetos: se encienden los que nombra la palabra ---------- */
     const objs = [...hero.querySelectorAll<HTMLElement>('[data-obj]')];
     const setOn = (el: HTMLElement, on: boolean) => {
@@ -126,23 +123,10 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     const root = document.documentElement;
     const loop = () => {
       clearTimeout(wTimer);
-      if (reduce || paused || !visible || document.hidden || root.dataset.splash === '1' || root.dataset.navIn === '1') return;
+      if (reduce || !visible || document.hidden || root.dataset.splash === '1' || root.dataset.navIn === '1') return;
       wTimer = window.setTimeout(() => { next(); loop(); }, words[w].dataset.k === 'all' ? 1500 : 2400);
     };
     new MutationObserver(loop).observe(root, { attributes: true, attributeFilter: ['data-splash', 'data-nav-in'] });
-    const btn = hero.querySelector<HTMLButtonElement>('[data-pause]');
-    if (btn && !reduce) {
-      btn.hidden = false;
-      btn.addEventListener('click', () => {
-        paused = !paused;
-        hero.classList.toggle('is-paused', paused);
-        btn.setAttribute('aria-pressed', String(paused));
-        btn.title = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
-        document.dispatchEvent(new CustomEvent('lunita:pausa', { detail: paused }));
-        loop();
-        if (!paused) kick();
-      });
-    }
     fit();
     light();
     document.fonts?.ready.then(fit);
@@ -167,7 +151,7 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
       }
       if (moving && visible) raf = requestAnimationFrame(tick);
     };
-    const kick = () => { if (!raf && !reduce && !paused) raf = requestAnimationFrame(tick); };
+    const kick = () => { if (!raf && !reduce) raf = requestAnimationFrame(tick); };
     if (fine) hero.addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; kick(); }, { passive: true });
     addEventListener('scroll', kick, { passive: true });
 
@@ -240,7 +224,7 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     .obj.on :global(.m_legR) { animation: leg 2.4s ease-in-out infinite reverse; }
     .obj.on :global(:is(.m_ring, .m_hub, .m_hinge)) { animation: wag 3.2s ease-in-out infinite; }
   }
-  .is-paused .float, .is-paused .sat, .is-paused :global(.hero-luni *), .is-off .obj :global(*), .is-paused .obj :global(*) { animation-play-state: paused !important; }
+  .is-off .obj :global(*) { animation-play-state: paused !important; }
   @keyframes lit { 0% { transform: scale(0.94); } 45% { transform: scale(1.1) rotate(-3deg); } 100% { transform: none; } }
   @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
   @keyframes spin { to { transform: rotate(360deg); } }
@@ -290,12 +274,6 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
   :global(.js) .lead, :global(.js) .ctas { opacity: 0; transform: translateY(18px); animation: rise 0.8s var(--ease) forwards; }
   :global(.js) .lead { animation-delay: 0.55s; } :global(.js) .ctas { animation-delay: 0.7s; }
 
-  /* Pausar animaciones */
-  .pause { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 16px; border: 2px solid var(--line); border-bottom-width: 4px; background: #fff; color: var(--navy); cursor: pointer; }
-  .pause[hidden], .pause .p2, .pause[aria-pressed='true'] .p1 { display: none; }
-  .pause[aria-pressed='true'] .p2 { display: inline; }
-  .pause:hover { border-color: var(--navy); }
-
   /* ---------- Responsive ---------- */
   @media (max-width: 1080px) { .s-humanidades { left: 4%; } .s-matematicas { right: 4%; } }
   @media (max-width: 900px) {
@@ -315,7 +293,6 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     .lead { font-size: 1rem; }
     .ctas { width: 100%; }
     .ctas .btn { flex: 1 1 100%; }
-    .ctas .btn.blue { flex: 1 1 0; }
     .s-ciencia, .s-tecnologia { --w: min(18vw, 84px); top: calc(var(--header-h) + 1.4rem); }
     .s-ciencia { left: 4%; } .s-tecnologia { right: 4%; }
     .s-artes, .s-ingenieria { --w: min(15vw, 68px); top: calc(var(--header-h) + 1.4rem + min(19vw, 88px)); }
