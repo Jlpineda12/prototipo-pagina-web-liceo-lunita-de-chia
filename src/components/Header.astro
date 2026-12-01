@@ -12,9 +12,9 @@ const isActive = (href: string, children?: { href: string }[]) =>
 
 <header class="site-header" data-header>
   <div class="bar wrap">
-    <a href="/" class="brand" aria-label={`${SITE.name} — inicio`}>
+    <a href="/" class="brand">
       <Emblem size={46} decorative />
-      <span class="brand-text"><b>Liceo Lunita</b><span>de Chía</span></span>
+      <span class="brand-text"><b>Liceo Lunita</b><span>{' '}de Chía</span></span><span class="sr-only"> — inicio</span>
     </a>
 
     <nav class="nav-desktop" aria-label="Principal">
@@ -47,8 +47,8 @@ const isActive = (href: string, children?: { href: string }[]) =>
     </nav>
 
     <div class="actions">
-      <button type="button" class="search-btn" data-open-search aria-label="Buscar en el sitio">
-        <Icon name="search" size={20} /><span class="lbl">Buscar</span><kbd>⌘K</kbd>
+      <button type="button" class="search-btn" data-open-search>
+        <span class="sr-only">Buscar en el sitio</span><Icon name="search" size={20} /><span class="lbl" aria-hidden="true">Buscar</span><kbd aria-hidden="true">⌘K</kbd>
       </button>
       <a class="btn sm cta" href="/admisiones/">Matrículas 2027</a>
       <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>

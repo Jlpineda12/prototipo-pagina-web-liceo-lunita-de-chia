@@ -169,13 +169,13 @@ a.card:active, .card-link:active { transform: translateY(2px); border-bottom-wid
 }
 
 /* Temas por categoría: aplicar a cualquier contenedor */
-.t-sky    { --c: var(--sky);    --cd: var(--sky-d);    --l: var(--sky-l);    --ct: var(--sky-ink); }
-.t-green  { --c: var(--green);  --cd: var(--green-d);  --l: var(--green-l);  --ct: var(--green-ink); }
-.t-orange { --c: var(--orange); --cd: var(--orange-d); --l: var(--orange-l); --ct: var(--orange-ink); }
-.t-purple { --c: var(--purple); --cd: var(--purple-d); --l: var(--purple-l); --ct: var(--purple-ink); }
-.t-red    { --c: var(--red);    --cd: var(--red-d);    --l: var(--red-l);    --ct: var(--red-ink); }
-.t-yellow { --c: #d99a00;       --cd: var(--yellow-d); --l: var(--yellow-l); --ct: var(--yellow-ink); }
-.t-blue   { --c: var(--blue);   --cd: var(--blue-d);   --l: var(--blue-l);   --ct: var(--blue); }
+.t-sky    { --on: var(--navy); --c: var(--sky);    --cd: var(--sky-d);    --l: var(--sky-l);    --ct: var(--sky-ink); }
+.t-green  { --on: var(--navy); --c: var(--green);  --cd: var(--green-d);  --l: var(--green-l);  --ct: var(--green-ink); }
+.t-orange { --on: var(--navy); --c: var(--orange); --cd: var(--orange-d); --l: var(--orange-l); --ct: var(--orange-ink); }
+.t-purple { --on: var(--navy); --c: var(--purple); --cd: var(--purple-d); --l: var(--purple-l); --ct: var(--purple-ink); }
+.t-red    { --on: var(--navy); --c: var(--red);    --cd: var(--red-d);    --l: var(--red-l);    --ct: var(--red-ink); }
+.t-yellow { --on: var(--navy); --c: #d99a00;       --cd: var(--yellow-d); --l: var(--yellow-l); --ct: var(--yellow-ink); }
+.t-blue   { --on: #fff; --c: var(--blue);   --cd: var(--blue-d);   --l: var(--blue-l);   --ct: var(--blue); }
 
 /* ---------------------------------------------------- Prosa (artículos) -- */
 .prose { max-width: 68ch; font-size: 1.08rem; line-height: 1.75; color: var(--ink-2); }

@@ -1,6 +1,6 @@
 /**
  * Objetos STHEAMI del hero, en el estilo de Lunita: aro azul de grosor variable, placa blanca y color plano a dos tonos.
- * Una sola fuente para el SVG de respaldo (Hero.astro) y para el archivo de Rive (assets/objetos-stheami).
+ * Una sola fuente para el hero (Hero.astro, animado con CSS) y para el archivo editable de Rive (assets/objetos-stheami).
  *
  * Lienzo 240 × 240 con el centro en (0, 0). Convención de grupos, la misma que usa Rive:
  *   glow   halo de luz        c_*  capas de color (apagadas = opacidad 0)        m_*  piezas que se mueven (pivote = su origen)

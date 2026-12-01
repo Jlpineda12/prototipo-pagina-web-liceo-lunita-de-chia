@@ -33,8 +33,8 @@ const counts = Object.fromEntries(Object.keys(RETO_CATS).map((k) => [k, RETOS.fi
           return (
             <li class={`node t-${c.theme}`} style={`--x:${offset(i)}px`} data-cat={r.cat}>
               <details>
-                <summary aria-label={`Reto ${r.n}: ${r.title}`}>
-                  <span class="bubble"><Sticker name={c.icon} size={46} tile={false} /><b>{r.n}</b></span>
+                <summary>
+                  <span class="bubble"><Sticker name={c.icon} size={46} tile={false} /><b><span class="sr-only">Reto </span>{r.n}</b></span>
                   <span class="label">{r.title}</span>
                 </summary>
                 <div class="pop card">

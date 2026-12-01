@@ -23,7 +23,7 @@ const extra = [
     <div class="wrap grid cols-3">
       <nav class="card t-yellow" aria-label="Páginas principales"><h2>Principal</h2><ul>{extra.map((e) => <li><a href={e.href}>{e.label}</a></li>)}</ul></nav>
       {NAV.filter((n) => n.children).map((n, i) => (
-        <nav class={`card ${themes[i % themes.length]}`} aria-label={n.label}>
+        <nav class={`card ${themes[i % themes.length]}`} aria-label={`Mapa: ${n.label}`}>
           <h2><a href={n.href}>{n.label}</a></h2>
           <ul>{n.children!.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
         </nav>

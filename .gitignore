@@ -25,7 +25,7 @@ NuevaPersonajeSitioweb.psd
 
 # Objetos STHEAMI (Rive): archivos generados
 assets/objetos-stheami/*.svg
-assets/objetos-stheami/*.riv
+assets/objetos-stheami/objetos.riv
 assets/objetos-stheami/sid
 assets/objetos-stheami/*.json
 __pycache__/

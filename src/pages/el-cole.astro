@@ -201,7 +201,7 @@ const highlights = [
         <HymnPlayer src={HIMNO.audio} title={`${HIMNO.title} — ${HIMNO.subtitle}`} />
         <p class="credit">{HIMNO.credit}.</p>
       </div>
-      <div class="lyrics card">
+      <div class="lyrics card" tabindex="0" role="region" aria-label="Letra del himno">
         {HIMNO.estrofas.map((e) => <p>{e}</p>)}
       </div>
     </div>
@@ -260,7 +260,7 @@ const highlights = [
   .value { padding: 0; height: 100%; }
   .value summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 0.6rem; padding: 1rem; font-weight: 900; color: var(--navy); font-size: 1.05rem; }
   .value summary::-webkit-details-marker { display: none; }
-  .num { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 0.85rem; box-shadow: 0 3px 0 var(--cd); }
+  .num { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--c); color: var(--on, #fff); font-size: 0.85rem; box-shadow: 0 3px 0 var(--cd); }
   .value :global(.chev) { margin-left: auto; color: var(--muted); transition: transform 0.25s; }
   .value[open] { border-color: var(--c); background: color-mix(in oklab, var(--l) 60%, #fff); }
   .value[open] :global(.chev) { transform: rotate(180deg); }

@@ -82,7 +82,7 @@ const DOTS = ['#ffc800', '#1cb0f6', '#58cc02', '#ff86d0', '#ce82ff', '#ff9600'];
     const tp = svg.querySelector<SVGTextPathElement>('.rb-text textPath')!;
     const text = svg.querySelector<SVGTextElement>('.rb-text')!;
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let copy = 0, offset = 0, paused = false, raf = 0, visible = false;
+    let copy = 0, offset = 0, paused = false, stopped = false, raf = 0, visible = false;
 
     const layout = () => {
       const w = wrap.clientWidth, h = wrap.clientHeight;
@@ -105,7 +105,7 @@ const DOTS = ['#ffc800', '#1cb0f6', '#58cc02', '#ff86d0', '#ce82ff', '#ff9600'];
 
     const tick = () => {
       raf = 0;
-      if (!paused && visible) {
+      if (!paused && !stopped && visible) {
         offset -= 0.55;
         if (offset < -copy) offset += copy;
         tp.setAttribute('startOffset', offset.toFixed(1));
@@ -118,6 +118,8 @@ const DOTS = ['#ffc800', '#1cb0f6', '#58cc02', '#ff86d0', '#ce82ff', '#ff9600'];
     document.fonts?.ready.then(layout);
     text.addEventListener('pointerenter', () => (paused = true));
     text.addEventListener('pointerleave', () => (paused = false));
+    // El botón de pausa del hero también detiene la cinta
+    document.addEventListener('lunita:pausa', (e) => { stopped = (e as CustomEvent<boolean>).detail; });
     // Se dibuja cuando la pantalla de carga ya se fue (al iniciar el sitio) y la cinta está a la vista
     const html = document.documentElement;
     const revealed = () => html.dataset.splash !== '1' && html.dataset.navIn !== '1';

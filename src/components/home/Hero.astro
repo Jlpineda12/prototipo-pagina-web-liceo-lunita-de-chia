@@ -4,8 +4,8 @@
  *  - Lunita (SVG animado) arriba: se dibuja al entrar, reacciona al cursor y salta cada vez que cambia la palabra.
  *  - Titular grande con palabra rotativa: luz propia y las siete palabras de STHEAMI.
  *  - Siete objetos STHEAMI en el estilo de Lunita. Se encienden los que nombra la palabra ("luz propia" los enciende todos).
- *    En pantallas grandes los anima Rive (src/scripts/hero-rive.ts); el SVG con CSS es la base y el respaldo.
- *  - Todo se pausa fuera de pantalla y respeta reduced-motion.
+ *    Se animan con SVG y CSS: solo se mueve el objeto encendido.
+ *  - Todo se pausa con el botón de pausa (WCAG 2.2.2), fuera de pantalla, y respeta reduced-motion.
  */
 import Lunita from '../brand/Lunita.astro';
 import Icon from '../Icon.astro';
@@ -13,13 +13,13 @@ import { OBJ_KINDS, pageObjects } from '@/data/hero-objects';
 
 const WORDS = [
   { t: 'luz propia', k: 'all', c: '#ffc800', d: '#e5a400', fg: '#0f1747' },
-  { t: 'ciencia', k: 'ciencia', c: '#1cb0f6', d: '#1899d6', fg: '#fff' },
-  { t: 'tecnología', k: 'tecnologia', c: '#ce82ff', d: '#a568cc', fg: '#fff' },
-  { t: 'humanidades', k: 'humanidades', c: '#ff9600', d: '#e08600', fg: '#fff' },
-  { t: 'ingeniería', k: 'ingenieria', c: '#58cc02', d: '#46a302', fg: '#fff' },
-  { t: 'arte', k: 'artes', c: '#ff86d0', d: '#e266b3', fg: '#fff' },
+  { t: 'ciencia', k: 'ciencia', c: '#1cb0f6', d: '#1899d6', fg: '#0f1747' },
+  { t: 'tecnología', k: 'tecnologia', c: '#ce82ff', d: '#a568cc', fg: '#0f1747' },
+  { t: 'humanidades', k: 'humanidades', c: '#ff9600', d: '#e08600', fg: '#0f1747' },
+  { t: 'ingeniería', k: 'ingenieria', c: '#58cc02', d: '#46a302', fg: '#0f1747' },
+  { t: 'arte', k: 'artes', c: '#ff86d0', d: '#e266b3', fg: '#0f1747' },
   { t: 'matemáticas', k: 'matematicas', c: '#ffc800', d: '#e5a400', fg: '#0f1747' },
-  { t: 'inclusión', k: 'inclusion', c: '#ff4b4b', d: '#ea2b2b', fg: '#fff' },
+  { t: 'inclusión', k: 'inclusion', c: '#ff4b4b', d: '#ea2b2b', fg: '#0f1747' },
 ];
 const DRAW = pageObjects();
 // Profundidad de paralaje y dirección al hacer scroll (x, y, giro)
@@ -73,12 +73,14 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     <div class="ctas">
       <a class="btn" href="/admisiones/">Matrículas 2027 <Icon name="arrow" /></a>
       <a class="btn blue" href="/el-cole/">Conoce el colegio</a>
+      <button type="button" class="pause" data-pause aria-pressed="false" aria-label="Pausar animaciones" title="Pausar animaciones" hidden>
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="p1" d="M8 5.5v13M16 5.5v13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" /><path class="p2" d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+      </button>
     </div>
   </div>
 </section>
 
 <script>
-  import { initHeroRive } from '@/scripts/hero-rive';
   const hero = document.querySelector<HTMLElement>('[data-hero]');
   if (hero) {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -88,14 +90,12 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     /* ---------- Palabra rotativa + Lunita salta en cada cambio ---------- */
     const rot = hero.querySelector<HTMLElement>('[data-rot]')!;
     const words = [...rot.querySelectorAll<HTMLElement>('.word')];
-    let w = 0, wTimer = 0, visible = true, cycles = 0, hold = false;
-    const MAX_CYCLES = 2; // se detiene en "luz propia" tras dos vueltas (WCAG 2.2.2)
+    let w = 0, wTimer = 0, visible = true, paused = false;
     /* ---------- Objetos: se encienden los que nombra la palabra ---------- */
     const objs = [...hero.querySelectorAll<HTMLElement>('[data-obj]')];
     const setOn = (el: HTMLElement, on: boolean) => {
       if (el.classList.contains('on') === on) return;
       el.classList.toggle('on', on);
-      (el as any).__light?.(on);
     };
     let lights: number[] = [];
     const light = () => {
@@ -117,19 +117,32 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
       old.classList.remove('on'); old.classList.add('out');
       setTimeout(() => old.classList.remove('out'), 500);
       w = (w + 1) % words.length;
-      if (w === 0 && ++cycles >= MAX_CYCLES) {
-        clearInterval(wTimer);
-        setTimeout(() => { hero.classList.add('is-done'); objs.forEach((el) => (el as any).__rest?.()); }, 9000); // todo encendido y quieto
-      }
       words[w].classList.add('on');
       fit();
       light();
       jump();
     };
-    const loop = () => { clearInterval(wTimer); if (!reduce && visible && !hold && cycles < MAX_CYCLES && !document.hidden) wTimer = window.setInterval(next, 2600); };
-    const title = hero.querySelector<HTMLElement>('.title')!;
-    title.addEventListener('pointerenter', () => { hold = true; loop(); });
-    title.addEventListener('pointerleave', () => { hold = false; loop(); });
+    // "luz propia" enciende todo y pasa más rápido; no cuenta mientras está la pantalla de carga
+    const root = document.documentElement;
+    const loop = () => {
+      clearTimeout(wTimer);
+      if (reduce || paused || !visible || document.hidden || root.dataset.splash === '1' || root.dataset.navIn === '1') return;
+      wTimer = window.setTimeout(() => { next(); loop(); }, words[w].dataset.k === 'all' ? 1500 : 2400);
+    };
+    new MutationObserver(loop).observe(root, { attributes: true, attributeFilter: ['data-splash', 'data-nav-in'] });
+    const btn = hero.querySelector<HTMLButtonElement>('[data-pause]');
+    if (btn && !reduce) {
+      btn.hidden = false;
+      btn.addEventListener('click', () => {
+        paused = !paused;
+        hero.classList.toggle('is-paused', paused);
+        btn.setAttribute('aria-pressed', String(paused));
+        btn.title = paused ? 'Reanudar animaciones' : 'Pausar animaciones';
+        document.dispatchEvent(new CustomEvent('lunita:pausa', { detail: paused }));
+        loop();
+        if (!paused) kick();
+      });
+    }
     fit();
     light();
     document.fonts?.ready.then(fit);
@@ -154,7 +167,7 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
       }
       if (moving && visible) raf = requestAnimationFrame(tick);
     };
-    const kick = () => { if (!raf && !reduce) raf = requestAnimationFrame(tick); };
+    const kick = () => { if (!raf && !reduce && !paused) raf = requestAnimationFrame(tick); };
     if (fine) hero.addEventListener('pointermove', (e) => { mx = (e.clientX / innerWidth) * 2 - 1; my = (e.clientY / innerHeight) * 2 - 1; kick(); }, { passive: true });
     addEventListener('scroll', kick, { passive: true });
 
@@ -164,7 +177,6 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
       loop(); if (visible) kick();
     }).observe(hero);
     document.addEventListener('visibilitychange', loop);
-    initHeroRive(hero);
   }
 </script>
 
@@ -198,14 +210,11 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
   .shapes { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
   .shape { position: absolute; width: var(--w); will-change: transform; }
   .obj { position: relative; aspect-ratio: 1; }
-  .obj svg, .obj :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  .obj svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
   .obj { opacity: 0.6; transition: opacity 0.4s, scale 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .obj.on { opacity: 1; scale: 1.08; }
   .obj :global([class^='c_']), .obj :global(.glow) { opacity: 0; transition: opacity 0.4s; }
   .obj.on :global([class^='c_']), .obj.on :global(.glow) { opacity: 1; }
-  .obj :global(canvas) { opacity: 0; }
-  .obj:global(.rive) svg { visibility: hidden; }
-  .obj:global(.rive) :global(canvas) { opacity: 1; }
   .pop { transform-origin: center; }
   :global(.js) .pop { transform: scale(0) rotate(-20deg); animation: pop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; animation-delay: calc(var(--i) * 80ms + 200ms); }
   @keyframes pop { to { transform: none; } }
@@ -213,23 +222,36 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
   @keyframes float { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
   .is-off .float { animation-play-state: paused; }
 
-  /* Movimiento de respaldo (sin Rive): solo el objeto encendido */
+  /* Movimiento de los objetos: cada pieza gira sobre su propio pivote y solo se mueve el objeto encendido */
   .obj :global([class^='m_']) { transform-box: view-box; transform-origin: 0 0; }
   @media (prefers-reduced-motion: no-preference) {
-    .obj.on:not(:global(.rive)) svg { animation: lit 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .obj.on:not(:global(.rive)) :global(:is(.m_core, .m_star, .m_n0, .m_n1, .m_n2, .m_n3, .m_d0, .m_d1, .m_d2, .m_d3, .m_e0, .m_e1, .m_e2)) { animation: beat 2s ease-in-out infinite; }
-    .obj.on:not(:global(.rive)) :global(:is(.m_n1, .m_d1, .m_e1)) { animation-delay: -0.5s; }
-    .obj.on:not(:global(.rive)) :global(:is(.m_n2, .m_d2, .m_e2)) { animation-delay: -1s; }
-    .obj.on:not(:global(.rive)) :global(:is(.m_n3, .m_d3)) { animation-delay: -1.5s; }
-    .obj.on:not(:global(.rive)) :global(.m_big) { animation: spin 18s linear infinite; }
-    .obj.on:not(:global(.rive)) :global(.m_small) { animation: spin 11s linear infinite reverse; }
-    .obj.on:not(:global(.rive)) :global(:is(.m_brush, .m_legL, .m_ring)) { animation: wag 2.4s ease-in-out infinite; }
-    .obj.on:not(:global(.rive)) :global(.m_legR) { animation: wag 2.4s ease-in-out infinite reverse; }
+    .obj.on svg { animation: lit 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .obj.on :global(.glow) { animation: beat 2s ease-in-out infinite; }
+    .obj.on :global(.m_core) { animation: beat 2s ease-in-out infinite; }
+    .obj.on :global(.m_e0) { animation: e0 4s linear infinite; } .obj.on :global(.m_e1) { animation: e1 4s linear infinite; } .obj.on :global(.m_e2) { animation: e2 4s linear infinite; }
+    .obj.on :global(:is(.m_n0, .m_n1, .m_n2, .m_n3, .m_d0, .m_d1, .m_d2, .m_d3)) { animation: node 2s ease-in-out infinite; }
+    .obj.on :global(:is(.m_n1, .m_d1)) { animation-delay: -0.5s; } .obj.on :global(:is(.m_n2, .m_d2)) { animation-delay: -1s; } .obj.on :global(:is(.m_n3, .m_d3)) { animation-delay: -1.5s; }
+    .obj.on :global(.m_page) { animation: page 3.6s ease-in-out infinite; }
+    .obj.on :global(.m_star) { animation: star 3.6s ease-in-out infinite; }
+    .obj.on :global(.m_big) { animation: spin 18s linear infinite; }
+    .obj.on :global(.m_small) { animation: spin 11.25s linear infinite reverse; }
+    .obj.on :global(.m_brush) { animation: brush 2s ease-in-out infinite; }
+    .obj.on :global(.m_legL) { animation: leg 2.4s ease-in-out infinite; }
+    .obj.on :global(.m_legR) { animation: leg 2.4s ease-in-out infinite reverse; }
+    .obj.on :global(:is(.m_ring, .m_hub, .m_hinge)) { animation: wag 3.2s ease-in-out infinite; }
   }
-  .is-done .float, .is-off .obj :global(*), .is-done .obj :global(*) { animation-play-state: paused !important; }
+  .is-paused .float, .is-paused .sat, .is-paused :global(.hero-luni *), .is-off .obj :global(*), .is-paused .obj :global(*) { animation-play-state: paused !important; }
   @keyframes lit { 0% { transform: scale(0.94); } 45% { transform: scale(1.1) rotate(-3deg); } 100% { transform: none; } }
   @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
   @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes e0 { 0%, 100% { transform: none; } 5% { transform: translate(-17px, 8px); } 10% { transform: translate(-40px, 14px); } 15% { transform: translate(-67px, 17px); } 20% { transform: translate(-96px, 17px); } 25% { transform: translate(-122px, 13px); } 30% { transform: translate(-144px, 7px); } 35% { transform: translate(-160px, -2px); } 40% { transform: translate(-168px, -12px); } 45% { transform: translate(-167px, -22px); } 50% { transform: translate(-158px, -32px); } 55% { transform: translate(-141px, -40px); } 60% { transform: translate(-118px, -46px); } 65% { transform: translate(-90px, -49px); } 70% { transform: translate(-62px, -48px); } 75% { transform: translate(-36px, -45px); } 80% { transform: translate(-14px, -38px); } 85% { transform: translate(2px, -30px); } 90% { transform: translate(10px, -20px); } 95% { transform: translate(9px, -10px); } }
+  @keyframes e1 { 0%, 100% { transform: none; } 5% { transform: translate(-13px, -2px); } 10% { transform: translate(-21px, 3px); } 15% { transform: translate(-25px, 16px); } 20% { transform: translate(-24px, 35px); } 25% { transform: translate(-18px, 58px); } 30% { transform: translate(-7px, 82px); } 35% { transform: translate(7px, 107px); } 40% { transform: translate(23px, 128px); } 45% { transform: translate(40px, 145px); } 50% { transform: translate(55px, 154px); } 55% { transform: translate(68px, 157px); } 60% { transform: translate(77px, 151px); } 65% { transform: translate(81px, 139px); } 70% { transform: translate(80px, 120px); } 75% { transform: translate(73px, 97px); } 80% { transform: translate(62px, 72px); } 85% { transform: translate(48px, 48px); } 90% { transform: translate(32px, 26px); } 95% { transform: translate(15px, 10px); } }
+  @keyframes e2 { 0%, 100% { transform: none; } 5% { transform: translate(16px, -11px); } 10% { transform: translate(29px, -15px); } 15% { transform: translate(39px, -12px); } 20% { transform: translate(44px, -0px); } 25% { transform: translate(44px, 17px); } 30% { transform: translate(39px, 39px); } 35% { transform: translate(29px, 64px); } 40% { transform: translate(15px, 89px); } 45% { transform: translate(-1px, 111px); } 50% { transform: translate(-17px, 128px); } 55% { transform: translate(-33px, 140px); } 60% { transform: translate(-47px, 144px); } 65% { transform: translate(-56px, 140px); } 70% { transform: translate(-61px, 129px); } 75% { transform: translate(-61px, 111px); } 80% { transform: translate(-56px, 89px); } 85% { transform: translate(-46px, 65px); } 90% { transform: translate(-33px, 40px); } 95% { transform: translate(-17px, 18px); } }
+  @keyframes node { 0%, 100% { transform: none; } 50% { transform: scale(1.34); } }
+  @keyframes page { 0%, 14% { transform: none; opacity: 1; } 46% { transform: scaleX(-1); opacity: 1; } 58% { transform: scaleX(-1); opacity: 0; } 59% { transform: none; opacity: 0; } 76%, 100% { transform: none; opacity: 1; } }
+  @keyframes star { 0%, 100% { transform: none; } 50% { transform: translateY(-9px) rotate(45deg) scale(1.15); } }
+  @keyframes brush { 0%, 100% { transform: rotate(-7deg); } 50% { transform: translateY(-6px) rotate(7deg); } }
+  @keyframes leg { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
   @keyframes wag { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
 
   .s-ciencia     { --w: clamp(130px, 14vw, 220px); left: 5%;    top: 13%; }
@@ -268,25 +290,38 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
   :global(.js) .lead, :global(.js) .ctas { opacity: 0; transform: translateY(18px); animation: rise 0.8s var(--ease) forwards; }
   :global(.js) .lead { animation-delay: 0.55s; } :global(.js) .ctas { animation-delay: 0.7s; }
 
+  /* Pausar animaciones */
+  .pause { width: 50px; height: 50px; flex: none; display: grid; place-items: center; border-radius: 16px; border: 2px solid var(--line); border-bottom-width: 4px; background: #fff; color: var(--navy); cursor: pointer; }
+  .pause[hidden], .pause .p2, .pause[aria-pressed='true'] .p1 { display: none; }
+  .pause[aria-pressed='true'] .p2 { display: inline; }
+  .pause:hover { border-color: var(--navy); }
+
   /* ---------- Responsive ---------- */
+  @media (max-width: 1080px) { .s-humanidades { left: 4%; } .s-matematicas { right: 4%; } }
   @media (max-width: 900px) {
-    .hero { padding-bottom: 17rem !important; }
-    .s-ciencia, .s-tecnologia { --w: min(19vw, 130px); top: calc(var(--header-h) + 1.6rem); }
-    .s-ciencia { left: 4%; } .s-tecnologia { right: 4%; }
-    .s-artes, .s-ingenieria { --w: min(16vw, 112px); top: calc(var(--header-h) + 1.6rem + min(19vw, 120px)); }
-    .s-artes { left: 13%; } .s-ingenieria { right: 13%; }
-    .s-humanidades, .s-inclusion, .s-matematicas { --w: min(19vw, 130px); top: auto; bottom: 9.4rem; }
+    .hero { padding-bottom: 18.5rem !important; }
+    .s-ciencia, .s-tecnologia { --w: min(15vw, 116px); top: calc(var(--header-h) + 1.2rem); }
+    .s-ciencia { left: 3%; } .s-tecnologia { right: 3%; }
+    .s-artes, .s-ingenieria { --w: min(13vw, 98px); top: calc(var(--header-h) + 5.4rem); }
+    .s-artes { left: 19%; } .s-ingenieria { right: 19%; }
+    .s-humanidades, .s-inclusion, .s-matematicas { --w: min(17vw, 124px); top: auto; bottom: 9.6rem; }
     .s-humanidades { left: 12%; } .s-matematicas { right: 12%; }
-    .s-inclusion { left: calc(50% - min(19vw, 130px) / 2); bottom: 8.6rem; }
+    .s-inclusion { left: calc(50% - var(--w) / 2); bottom: 8.8rem; }
   }
   @media (max-width: 560px) {
-    .hero { min-height: 0; padding-top: calc(var(--header-h) + 1.6rem) !important; padding-bottom: 14.5rem !important; }
+    .hero { min-height: 0; padding-top: calc(var(--header-h) + 1.6rem) !important; padding-bottom: 14.8rem !important; }
     .title { font-size: clamp(2.2rem, 10.5vw, 2.9rem); }
     .rot { display: grid; width: fit-content; margin-inline: auto; margin-top: 0.12em; }
     .lead { font-size: 1rem; }
     .ctas { width: 100%; }
     .ctas .btn { flex: 1 1 100%; }
-    .s-humanidades, .s-matematicas { bottom: 8.2rem; } .s-inclusion { bottom: 7.6rem; }
+    .ctas .btn.blue { flex: 1 1 0; }
+    .s-ciencia, .s-tecnologia { --w: min(18vw, 84px); top: calc(var(--header-h) + 1.4rem); }
+    .s-ciencia { left: 4%; } .s-tecnologia { right: 4%; }
+    .s-artes, .s-ingenieria { --w: min(15vw, 68px); top: calc(var(--header-h) + 1.4rem + min(19vw, 88px)); }
+    .s-artes { left: 11%; } .s-ingenieria { right: 11%; }
+    .s-humanidades, .s-inclusion, .s-matematicas { --w: min(19vw, 92px); bottom: 8.2rem; }
+    .s-inclusion { bottom: 7.6rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     .float, .sat, :global(.js) .sat i, :global(.js) .orb, :global(.js) .pop, :global(.js) .halo, :global(.js) .l1, :global(.js) .l2, :global(.js) .lead, :global(.js) .ctas { animation: none !important; opacity: 1; transform: none; }
