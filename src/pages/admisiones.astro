@@ -48,7 +48,7 @@ const money = (n: number) => `$${n.toLocaleString('es-CO')}`;
 
   <section class="section bg-cloud" id="costos" aria-labelledby="costs-title">
     <div class="wrap">
-      <div class="section-head"><p class="kicker"><span class="dot"></span>Inversión {COSTS.year}</p><h2 id="costs-title">Costos <span class="hl">claros</span>, sin sorpresas</h2><p>Valores {COSTS.year} publicados por el colegio en SIGA. Paga a tiempo y ahorra.</p></div>
+      <div class="section-head"><p class="kicker"><span class="dot"></span>Inversión {COSTS.year}</p><h2 id="costs-title">Costos <span class="hl">claros</span>, sin sorpresas</h2><p>Publicados por el colegio en SIGA. Paga a tiempo y ahorra.</p></div>
       <ul class="saves">
         <li data-early={COSTS.earlyUntil}><b>5 %</b> en la matrícula, pagando antes del 17 de diciembre de 2026</li>
         <li><b>10 %</b> en pensiones, pagando el año completo</li>
@@ -58,12 +58,12 @@ const money = (n: number) => `$${n.toLocaleString('es-CO')}`;
         {COSTS.levels.map((l, i) => (
           <article class={`card ${l.theme}`} data-reveal style={`--d:${i}`}>
             <h3>{l.name}</h3>
-            <p class="per">Pensión mensual</p>
+            <p class="per">Pensión mensual · 10 meses</p>
             <p class="big">{money(l.tuition)}</p>
-            <p class="yr">10 meses<br />Año completo: <strong>{money(l.year)}</strong></p>
             <dl>
-              <div data-early={COSTS.earlyUntil}><dt>Matrícula<small>antes del 17 de diciembre</small></dt><dd>{money(l.early)}</dd></div>
-              <div><dt>Matrícula<small>valor pleno</small></dt><dd>{money(l.enroll)}</dd></div>
+              <div><dt>Matrícula<small>sin descuento</small></dt><dd>{money(l.enroll)}</dd></div>
+              <div data-early={COSTS.earlyUntil}><dt>Matrícula<small>5&nbsp;% menos, antes del 17 de diciembre</small></dt><dd class="deal">{money(l.early)}</dd></div>
+              <div><dt>Pensión del año<small>10&nbsp;% menos, pagando el año completo</small></dt><dd class="deal">{money(l.year)}</dd></div>
             </dl>
           </article>
         ))}
@@ -209,13 +209,13 @@ const money = (n: number) => `$${n.toLocaleString('es-CO')}`;
   .costs p { margin: 0; }
   .costs .per { font-weight: 800; font-size: 0.85rem; color: var(--muted); }
   .costs .big { font-size: clamp(1.8rem, 1.5rem + 1vw, 2.3rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); font-variant-numeric: tabular-nums; }
-  .costs .yr { font-size: 0.88rem; color: var(--ink-2); margin-bottom: 0.9rem; }
-  .costs dl { margin: auto 0 0; display: grid; }
+  .costs dl { margin: 0.9rem 0 0; display: grid; }
   .costs dl > div { display: flex; align-items: baseline; justify-content: space-between; gap: 0.8rem; padding: 0.55rem 0; border-top: 2px dashed var(--line); }
   .costs dl > div[hidden], .saves li[hidden] { display: none; }
   .costs dt { font-weight: 800; color: var(--ink-2); }
   .costs dt small { display: block; font-weight: 700; font-size: 0.8rem; color: var(--muted); }
   .costs dd { margin: 0; font-weight: 900; font-size: 1.08rem; color: var(--navy); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .costs dd.deal { color: var(--green-ink); }
   .extra { display: grid; gap: 1.1rem; margin-top: 1.1rem; }
   @media (min-width: 820px) { .extra { grid-template-columns: 1fr 1fr; } }
   .extra .card { display: flex; gap: 1rem; align-items: flex-start; }
