@@ -1,7 +1,7 @@
 {
   "name": "Liceo Lunita de Chía",
   "short_name": "Lunita",
-  "description": "Colegio en Chía, Cundinamarca. Preescolar, primaria y bachillerato con modelo STHEAMI.",
+  "description": "Colegio en Chía, Cundinamarca. Preescolar, primaria y bachillerato con enfoque STHEAMI.",
   "lang": "es-CO",
   "start_url": "/",
   "display": "standalone",

@@ -185,7 +185,7 @@ a.card:active, .card-link:active { transform: translateY(2px); border-bottom-wid
 .prose ul { padding-left: 1.2em; }
 .prose li { margin-bottom: 0.4em; }
 .prose li::marker { color: var(--yellow-d); }
-.prose img { border-radius: var(--r); }
+.prose img { border-radius: var(--r-lg); }
 .prose blockquote { margin: 2em 0; padding: 1.2em 1.4em; border-radius: var(--r); background: var(--yellow-l); border-left: 6px solid var(--yellow); font-weight: 700; color: var(--navy); font-size: var(--step-1); }
 
 /* --------------------------------------------- Animaciones de aparición -- */
