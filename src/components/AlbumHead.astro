@@ -1,0 +1,39 @@
+---
+/**
+ * Encabezado de un álbum o evento de la galería: título, texto y contador de fotos.
+ * `compact`: versión más pequeña con línea punteada (eventos de la biblioteca por año).
+ */
+import Sticker from '@/components/Sticker.astro';
+
+interface Props {
+  /** id del <h2>, para aria-labelledby de la sección. */
+  id: string;
+  title: string;
+  text: string;
+  count: number;
+  icon?: string;
+  compact?: boolean;
+}
+const { id, title, text, count, icon, compact = false } = Astro.props;
+---
+
+<header class:list={['album-head', { compact }]}>
+  {icon && <Sticker name={icon} size={52} />}
+  <div>
+    <h2 id={id}>{title}</h2>
+    <p>{text}</p>
+  </div>
+  <span class="count">{count} {count === 1 ? 'foto' : 'fotos'}</span>
+</header>
+
+<style>
+  .album-head { display: flex; align-items: center; gap: 1rem; margin-bottom: clamp(1.2rem, 3vw, 2rem); }
+  h2 { font-size: var(--step-3); margin: 0; }
+  p { margin: 0.2rem 0 0; color: var(--muted); max-width: 60ch; }
+  .count { margin-left: auto; flex: none; padding: 0.3rem 0.75rem; border-radius: 10px; background: var(--l); color: var(--ct); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+
+  .compact { align-items: flex-end; margin-bottom: clamp(0.9rem, 2vw, 1.3rem); padding-bottom: 0.7rem; border-bottom: 3px dashed var(--line); }
+  .compact h2 { font-size: var(--step-2); }
+
+  @media (max-width: 640px) { .album-head { flex-wrap: wrap; } .count { margin-left: 0; } }
+</style>

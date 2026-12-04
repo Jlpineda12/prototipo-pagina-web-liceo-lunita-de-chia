@@ -1,0 +1,36 @@
+---
+/** Barra de chips para saltar a las secciones de una página (álbumes, eventos…). */
+import Sticker from '@/components/Sticker.astro';
+
+interface Props {
+  /** Nombre accesible del <nav>. */
+  label: string;
+  items: { href: string; label: string; theme?: string; icon?: string }[];
+}
+const { label, items } = Astro.props;
+---
+
+<nav class="chip-nav" aria-label={label}>
+  <ul>
+    {items.map((it) => (
+      <li>
+        <a class:list={['chip-link', it.theme, { 'has-icon': it.icon }]} href={it.href}>
+          {it.icon && <Sticker name={it.icon} size={26} tile={false} />}
+          {it.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip-link {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.9rem;
+    border-radius: 14px; background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
+    color: var(--navy); font-weight: 800; font-size: 0.88rem; text-decoration: none; transition: transform 0.15s, border-color 0.15s;
+  }
+  .chip-link.has-icon { padding-left: 0.5rem; }
+  .chip-link:hover, .chip-link:focus-visible { transform: translateY(-2px); border-color: var(--c); }
+  @media (prefers-reduced-motion: reduce) { .chip-link { transition: none; } }
+</style>

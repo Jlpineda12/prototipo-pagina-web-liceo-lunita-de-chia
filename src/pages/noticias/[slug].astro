@@ -5,6 +5,10 @@ import type { GetStaticPaths } from 'astro';
 import Base from '@/layouts/Base.astro';
 import Icon from '@/components/Icon.astro';
 import NewsCard from '@/components/NewsCard.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
+import GalleryLightbox from '@/components/GalleryLightbox.astro';
+import { LIBRARY } from '@/data/biblioteca';
+import { withFull } from '@/lib/gallery';
 import { SITE } from '@/data/site';
 import { postDate, readingTime } from '@/lib/format';
 import { CAT_THEME } from '@/lib/categories';
@@ -25,6 +29,10 @@ const related = (await getCollection('noticias', ({ id, data }) => id !== post.i
   .slice(0, 3);
 const when = postDate(post.data);
 const share = encodeURIComponent(`${title} — ${url}`);
+// Fotos del evento en la biblioteca fotográfica (si la noticia tiene álbum)
+const libYear = LIBRARY.find((y) => y.events.some((e) => e.news === post.id));
+const libEvent = libYear?.events.find((e) => e.news === post.id);
+const eventPhotos = libEvent ? await withFull(libEvent.photos) : [];
 ---
 
 <Base
@@ -67,6 +75,13 @@ const share = encodeURIComponent(`${title} — ${url}`);
     )}
     <div class="wrap narrow body">
       <div class="prose"><Content /></div>
+      {libEvent && libYear && (
+        <section class="event-photos" aria-labelledby="fotos-title">
+          <h2 id="fotos-title">Fotos de este evento</h2>
+          <PhotoGrid photos={eventPhotos} album={libEvent.title} caps={false} />
+          <p class="more-photos"><a href={`/galeria/${libYear.year}/#${libEvent.id}`}>Ver más fotos de {libYear.year} en la galería <Icon name="arrow" size={18} /></a></p>
+        </section>
+      )}
       <aside class="share card" aria-label="Compartir">
         <strong>¿Te gustó? ¡Compártela!</strong>
         <div>
@@ -84,6 +99,7 @@ const share = encodeURIComponent(`${title} — ${url}`);
       <p class="all"><a class="btn outline" href="/noticias/">Ver todas las noticias <Icon name="arrow" /></a></p>
     </div>
   </section>
+  {libEvent && <GalleryLightbox />}
 </Base>
 
 <style>
@@ -100,6 +116,12 @@ const share = encodeURIComponent(`${title} — ${url}`);
   .cover { margin: 0; padding: 0; overflow: hidden; }
   .cover :global(img) { width: 100%; max-height: 560px; object-fit: cover; }
   .body { padding-block: 2.5rem 4rem; }
+  .event-photos { margin-top: 2.5rem; }
+  .event-photos h2 { font-size: var(--step-2); margin: 0 0 1rem; }
+  .event-photos :global(.grid-photos) { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 720px) { .event-photos :global(.grid-photos) { grid-template-columns: repeat(3, 1fr); } }
+  .more-photos { margin: 0.9rem 0 0; }
+  .more-photos a { display: inline-flex; align-items: center; gap: 0.35rem; min-height: 44px; font-weight: 800; color: var(--ct); }
   .share { margin-top: 2.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
   .share strong { color: var(--navy); }
   .share div { display: flex; flex-wrap: wrap; gap: 0.6rem; }

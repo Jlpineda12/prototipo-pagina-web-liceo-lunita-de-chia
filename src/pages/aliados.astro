@@ -37,31 +37,55 @@ const featured = [
   {
     logos: [L.fgu, L.aes], theme: 't-red', icon: 'cap', kicker: 'Internacional',
     title: 'Bachillerato internacional y doble titulación',
-    text: 'Nuestros estudiantes pueden graduarse con el bachillerato colombiano y el High School Diploma de Estados Unidos.',
-    facts: ['2023 · Convenio de bachillerato internacional con Florida Global University', '2025 · Doble titulación con American Elite School', '2025 · Beca LATAM de American Elite School para una estudiante de Lunita'],
+    body: [
+      'En diciembre de 2023 el colegio formalizó un convenio con Florida Global University que lo consolidó como institución con bachillerato internacional. A través del Advanced Transfer Program, los estudiantes pueden obtener un Dual Diploma.',
+      'En 2025 el programa se consolidó con American Elite School: nuestros estudiantes pueden graduarse con el bachillerato académico colombiano y el High School Diploma de Estados Unidos, una puerta abierta a universidades de todo el mundo.',
+    ],
+    facts: ['2023 · Convenio de bachillerato internacional con Florida Global University; sus representantes acompañaron la ceremonia de grado', '2025 · Doble titulación con American Elite School', '2025 · Sara Parra recibe la beca LATAM y el galardón Honor Academic Excellence'],
     href: '/noticias/doble-titulacion-american-elite-school/',
   },
   {
     logos: [L.spaceapps], theme: 't-sky', icon: 'rocket', kicker: 'Ciencia y espacio',
     title: 'NASA Space Apps Challenge',
-    text: 'Lunita organiza en Chía el hackatón científico más grande del mundo, con apoyo del Ministerio TIC y la Gobernación.',
-    facts: ['2024 y 2025 · Sede del reto en Chía', '2025 · Lo llevamos a Neiva y al desierto de la Tatacoa', 'Niños, jóvenes, docentes y familias resolviendo retos de la NASA'],
+    body: [
+      'En 2024 el Liceo Lunita de Chía y la Universidad Sergio Arboleda fueron elegidos para organizar en Chía el NASA International Space Apps Challenge, el hackatón científico más grande del mundo, en el que equipos de todo el planeta resuelven retos planteados por la NASA.',
+      'Con el apoyo del Ministerio TIC y de la Gobernación de Cundinamarca, que lo difundió en los 115 municipios del departamento, el reto reunió a estudiantes, profesionales y entusiastas de la ciencia. En 2025 lo repetimos en Chía y lo llevamos a Neiva.',
+    ],
+    facts: ['2024 · Primera sede en Chía, 5 y 6 de octubre, con cubrimiento de RCN, El Tiempo y City TV', '2025 · Sede en Chía y organizador en Neiva, con cierre en el desierto de la Tatacoa', 'Premios: viaje a un centro espacial de la NASA, expedición y telescopio profesional'],
     href: '/noticias/nasa-space-apps-challenge-chia/',
   },
   {
     logos: [L.astro], theme: 't-green', icon: 'atom', kicker: 'Investigación escolar',
     title: 'Instituto de Astrobiología de Colombia',
-    text: 'La alianza que trajo la ciencia de primer nivel al colegio y llevó a nuestros docentes a la NASA.',
-    facts: ['2018 · Primer viaje de docentes colombianos a la NASA, en Florida', '2020 · Visita del astrónomo Seth Shostak (Instituto SETI)', '2023 · Visita del físico Michio Kaku'],
+    body: [
+      'El Instituto de Astrobiología de Colombia, entidad afiliada a la NASA y dirigida por el biólogo Jorge Enrique Bueno, es el aliado que trajo la ciencia de primer nivel al colegio. Con él, Lunita conoció el enfoque STEM en Florida y lo convirtió en STHEAMI.',
+      'La alianza llevó a nuestros docentes a capacitarse con científicos del Centro Espacial Kennedy y trajo a Chía a algunos de los divulgadores más reconocidos del mundo.',
+    ],
+    facts: ['2018 · Primer viaje de docentes colombianos a la NASA, en Florida', '2020 · Corredor Científico de la Sabana con el astrónomo Seth Shostak, del Instituto SETI', '2023 · El físico Michio Kaku dedica una mañana completa a nuestros estudiantes'],
     href: '/noticias/docentes-lunita-capacitacion-nasa/',
   },
   {
     logos: [L.sabana], theme: 't-purple', icon: 'hands', kicker: 'Universidades',
     title: 'Universidad de La Sabana',
-    text: 'Orientación profesional, becas y proyectos ambientales con una de las universidades más reconocidas del país.',
-    facts: ['2018 · Beca del 100 % en la universidad', '2022 · Encuentro de Líderes Ambientales (Rescate Río Bogotá)', '2025 · Open Campus para noveno, décimo y once'],
+    body: [
+      'Una de las universidades más reconocidas del país, a pocos minutos del colegio. La relación incluye orientación profesional, becas para nuestros mejores bachilleres y proyectos ambientales con su Facultad de Ciencias Naturales.',
+      'En el Open Campus, nuestros estudiantes conocen las carreras de la mano de decanos y se reencuentran con exalumnos de Lunita que hoy estudian allí.',
+    ],
+    facts: ['2018 · Beca del 100 % para estudiar Licenciatura en Ciencias Naturales', '2022 · Encuentro Líderes Ambientales con el proyecto Rescate Río Bogotá', '2025 · Open Campus para noveno, décimo y once'],
     href: '/noticias/open-campus-universidad-de-la-sabana-2025/',
   },
+];
+
+/** Otras alianzas y proyectos conjuntos documentados en las noticias (sin logo). */
+const network = [
+  { theme: 't-green', icon: 'globe', name: 'SENA', year: '2024', text: 'Convenio de colaboración para que los estudiantes de octavo a once fortalezcan su inglés con programas y recursos del SENA.', href: '/noticias/convenio-sena-ingles/' },
+  { theme: 't-sky', icon: 'rocket', name: 'Woman Aero STEAM y Fundación Cydonia', year: '2024', text: 'Lunita fue aliado y anfitrión de la Misión Valkiria, la primera misión análoga a Marte con tripulación femenina latinoamericana.', href: '/noticias/mision-valkiria-chia/' },
+  { theme: 't-red', icon: 'shield', name: 'Cruz Roja Colombiana', year: '2024', text: 'Con su aval nació el primer semillero escolar de brigadistas del municipio de Chía.', href: '/noticias/primer-semillero-escolar-de-brigadistas/' },
+  { theme: 't-orange', icon: 'flag', name: 'Alcaldía de Chía', year: '2024', text: 'Estudiantes de octavo a once se graduaron como gestores del riesgo de desastres en el programa de la Secretaría de Gobierno.', href: '/noticias/gestores-del-riesgo-2024/' },
+  { theme: 't-purple', icon: 'music', name: 'WAMSB y Band Tour Centroamérica', year: '2024–2026', text: 'Redes bandísticas internacionales que proyectan el Festival Ciudad de la Luna y llevaron a nuestra banda a El Salvador y Honduras.', href: '/noticias/wamsb-encuentro-duitama/' },
+  { theme: 't-yellow', icon: 'laptop', name: 'Edutechnia', year: '2025', text: 'Presentamos la plataforma LIYHI en la feria de innovación educativa más importante del país, en Corferias.', href: '/noticias/edutechnia-y-liyhi/' },
+  { theme: 't-sky', icon: 'gear', name: 'Robo Kids', year: '2026', text: 'Desde Neiva, acompañó la Semana STHEAMI con robótica, programación y retos LEGO de preescolar a noveno.', href: '/noticias/semana-stheami-2026/' },
+  { theme: 't-green', icon: 'heart', name: 'Fundación Ideal', year: '2026', text: 'Nuestros jóvenes compartieron una jornada de trabajo y aprendizaje que les enseñó que la inclusión se construye con acciones.', href: '/noticias/una-leccion-de-vida-que-dejo-huella-en-nuestros-estudiantes/' },
 ];
 
 const wall = [
@@ -126,7 +150,7 @@ const schema = {
             </div>
             <p class="chip"><Sticker name={f.icon} size={20} tile={false} /> {f.kicker}</p>
             <h3>{f.title}</h3>
-            <p class="f-text">{f.text}</p>
+            {f.body.map((t) => <p class="f-text">{t}</p>)}
             <ul class="facts">{f.facts.map((t) => <li><Icon name="check" size={18} /> <span>{t}</span></li>)}</ul>
             <a class="link" href={f.href}>Leer la historia <Icon name="arrow" /></a>
           </li>
@@ -155,6 +179,25 @@ const schema = {
         </div>
       ))}
       <p class="tm">Los logotipos son marcas de sus respectivas organizaciones y se muestran para identificar cada alianza.</p>
+    </div>
+  </section>
+
+  <section id="proyectos" class="section bg-2" aria-labelledby="proy-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker t-green"><span class="dot"></span>Trabajo en red</p>
+        <h2 id="proy-title">Más alianzas y <span class="hl">proyectos conjuntos</span></h2>
+        <p>Instituciones, fundaciones y redes con las que hemos construido experiencias para nuestros estudiantes.</p>
+      </div>
+      <ul class="network">
+        {network.map((n, i) => (
+          <li class={`card n-card ${n.theme}`} data-reveal style={`--d:${i % 4}`}>
+            <div class="n-head"><Sticker name={n.icon} size={40} /><div><h3>{n.name}</h3><span class="n-year">{n.year}</span></div></div>
+            <p>{n.text}</p>
+            <a class="link" href={n.href}>Leer la noticia<span class="sr-only">: {n.name}</span> <Icon name="arrow" /></a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -202,6 +245,17 @@ const schema = {
   .facts li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; color: var(--ink-2); }
   .facts :global(svg) { flex: none; margin-top: 0.15rem; color: var(--ct); }
   .f-card .link { margin-top: auto; color: var(--ct); }
+
+  /* Más alianzas y proyectos conjuntos */
+  .network { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.8rem, 1.6vw, 1.1rem); }
+  @media (min-width: 640px) { .network { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1100px) { .network { grid-template-columns: repeat(4, 1fr); } }
+  .n-card { display: flex; flex-direction: column; gap: 0.6rem; }
+  .n-head { display: flex; align-items: center; gap: 0.7rem; }
+  .n-head h3 { font-size: 1.05rem; margin: 0; line-height: 1.25; }
+  .n-year { font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em; color: var(--ct); }
+  .n-card p { margin: 0; color: var(--ink-2); font-size: 0.95rem; line-height: 1.5; }
+  .n-card .link { margin-top: auto; color: var(--ct); }
 
   /* Muro de logos: sin cajas blancas, sobre fondo cielo */
   .red { background: var(--sky-l); }

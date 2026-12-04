@@ -105,7 +105,7 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     };
     const fit = () => { rot.style.width = `${words[w].offsetWidth}px`; };
     const jump = () => {
-      const api = (luni as any)?.__lunita;
+      const api = luni?.__lunita;
       if (api) api.tap();
       else if (luni) { luni.classList.remove('is-jump'); void luni.offsetWidth; luni.classList.add('is-jump'); }
     };

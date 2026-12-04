@@ -1,0 +1,17 @@
+---
+/** Aviso de uso de las fotos (autorización de las familias y retiro a solicitud). */
+import Sticker from '@/components/Sticker.astro';
+---
+
+<section class="section photo-notice" aria-label="Uso de las fotos">
+  <div class="wrap note card t-sky">
+    <Sticker name="shield" size={44} />
+    <p>Las fotos se publican con autorización de las familias y sin nombres de los estudiantes. Si necesitas que retiremos una imagen, <a href="/contacto/">escríbenos</a> y lo hacemos de inmediato.</p>
+  </div>
+</section>
+
+<style>
+  .photo-notice { padding-block: 0 var(--section); }
+  .note { display: flex; align-items: center; gap: 1rem; max-width: 860px; }
+  .note p { margin: 0; color: var(--ink-2); }
+</style>

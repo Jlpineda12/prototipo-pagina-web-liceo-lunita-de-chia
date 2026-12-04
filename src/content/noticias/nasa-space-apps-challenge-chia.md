@@ -34,6 +34,6 @@ Medios como **RCN, El Tiempo, City TV, Canal 8 y Luna Stereo** cubrieron la jorn
 
 ## 2025: Chía y Neiva
 
-En **2025**, **Elizabeth Barrera y Melkin Garzón** volvieron a liderar el reto en Chía. El colegio fue organizador también en **Neiva**, con un cierre en el [desierto de la Tatacoa](/noticias/desierto-de-la-tatacoa-space-apps-neiva/).
+En **2025**, **Elizabet Barrera y Melkin Garzón** volvieron a liderar el reto en Chía. El colegio fue organizador también en **Neiva**, con un cierre en el [desierto de la Tatacoa](/noticias/desierto-de-la-tatacoa-space-apps-neiva/).
 
 Ese año, la revista *Semana* destacó que Lunita fue elegida [sede oficial del NASA Space Apps Challenge](/noticias/revista-semana-la-mujer-que-llevo-a-sus-estudiantes-a-la-nasa/).

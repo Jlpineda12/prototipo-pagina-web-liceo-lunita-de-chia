@@ -9,8 +9,18 @@ hito: true
 legacyUrl: /mision-valkiria-primera-mision-analoga-en-latinoamerica-con-14-tripulantes-de-diferentes-paises-de-latinoamerica/
 ---
 
-La Fundación **Woman Aero STEAM** lanzó en Chía la **Misión Valkiria**, la primera misión análoga a Marte con **tripulación femenina latinoamericana**: 14 científicas y militares de 8 países. Simula condiciones extremas de exploración espacial siguiendo protocolos de la NASA.
+La Fundación **Woman Aero STEAM** lanzó en Chía la **Misión Valkiria**, la primera misión análoga a Marte con **tripulación femenina latinoamericana**: 14 científicas y militares de 8 países. La misión simula condiciones extremas de exploración espacial siguiendo protocolos de la NASA.
 
 El Liceo Lunita de Chía fue seleccionado como **aliado y anfitrión**. Nuestras niñas, certificadas en STEAM, tuvieron el honor de **entregar el robot que acompañaría a las astronautas** durante la misión.
 
-En noviembre de 2024 recibimos en el colegio a la comandante y a parte de la tripulación, junto a las fundaciones Woman Aero STEAM y Cydonia. Días después, en el lanzamiento oficial en Bogotá, nuestra bandera institucional se izó junto a las de los ocho países de la misión.
+## Una jornada inolvidable en el colegio
+
+En noviembre de 2024 tuvimos el honor de recibir en el colegio a la **comandante de la Misión Valkiria** y a parte de su tripulación, junto a las directivas de la **Fundación Woman Aero STEAM** y la **Fundación Cydonia**.
+
+Fue un encuentro lleno de inspiración, sueños y ciencia, en el que nuestras niñas brillaron al compartir sus ideas y demostrar su pasión por las disciplinas de nuestro enfoque **STHEAMI**: Ciencia, Tecnología, Humanidades, Ingeniería, Artes, Matemáticas e Inclusión.
+
+Con gran entusiasmo, nuestras estudiantes hablaron con destreza y disfrutaron cada momento, recordándonos que el amor por la ciencia y la tecnología no tiene fronteras. Cerramos la jornada con un compartir especial, lleno de risas y esperanza, reafirmando que juntas soñamos y construimos, y que cuando se quiere y se trabaja en equipo **no hay límites**.
+
+## Nuestra bandera, junto a las de ocho países
+
+Días después, en el lanzamiento oficial en Bogotá, nuestra bandera institucional se izó junto a las de los ocho países de la misión. La experiencia contó con el respaldo de Women at NASA, el Ministerio de Educación Nacional y el Ministerio TIC de Colombia.

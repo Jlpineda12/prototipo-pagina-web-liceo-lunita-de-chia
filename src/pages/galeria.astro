@@ -8,10 +8,12 @@
 import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import PageHero from '@/components/PageHero.astro';
-import Sticker from '@/components/Sticker.astro';
 import Icon from '@/components/Icon.astro';
 import NextSteps from '@/components/NextSteps.astro';
 import PhotoGrid from '@/components/PhotoGrid.astro';
+import ChipNav from '@/components/ChipNav.astro';
+import AlbumHead from '@/components/AlbumHead.astro';
+import PhotoNotice from '@/components/PhotoNotice.astro';
 import GalleryLightbox from '@/components/GalleryLightbox.astro';
 import { ALBUMS } from '@/data/galeria';
 import { LIBRARY, libraryCount } from '@/data/biblioteca';
@@ -51,27 +53,19 @@ const gallerySchema = {
     theme="t-yellow"
     pose="celebra"
   >
-    <nav class="albums-nav" aria-label="Álbumes de la galería">
-      <ul>
-        {albums.map((a) => (
-          <li><a class={`chip-link ${a.theme}`} href={`#${a.id}`}><Sticker name={a.icon} size={26} tile={false} /> {a.title}</a></li>
-        ))}
-        <li><a class="chip-link t-orange" href="#biblioteca"><Sticker name="camera" size={26} tile={false} /> Biblioteca por año</a></li>
-      </ul>
-    </nav>
+    <ChipNav
+      label="Álbumes de la galería"
+      items={[
+        ...albums.map((a) => ({ href: `#${a.id}`, label: a.title, theme: a.theme, icon: a.icon })),
+        { href: '#biblioteca', label: 'Biblioteca por año', theme: 't-orange', icon: 'camera' },
+      ]}
+    />
   </PageHero>
 
   {albums.map((a, ai) => (
     <section id={a.id} class:list={['section album', a.theme, { 'bg-2': ai % 2 === 1 }]} aria-labelledby={`${a.id}-title`}>
       <div class="wrap">
-        <header class="album-head">
-          <Sticker name={a.icon} size={52} />
-          <div>
-            <h2 id={`${a.id}-title`}>{a.title}</h2>
-            <p>{a.intro}</p>
-          </div>
-          <span class="count">{a.photos.length} fotos</span>
-        </header>
+        <AlbumHead id={`${a.id}-title`} title={a.title} text={a.intro} count={a.photos.length} icon={a.icon} />
         <PhotoGrid photos={a.photos} album={a.title} hd={a.hd} eager={ai === 0 ? 2 : 0} />
       </div>
     </section>
@@ -79,14 +73,13 @@ const gallerySchema = {
 
   <section id="biblioteca" class:list={['section album t-orange', { 'bg-2': albums.length % 2 === 1 }]} aria-labelledby="biblioteca-title">
     <div class="wrap">
-      <header class="album-head">
-        <Sticker name="camera" size={52} />
-        <div>
-          <h2 id="biblioteca-title">Biblioteca fotográfica</h2>
-          <p>Salidas pedagógicas, ferias de ciencia, cultura y celebraciones: una selección de los mejores momentos de cada año.</p>
-        </div>
-        <span class="count">{libraryTotal} fotos</span>
-      </header>
+      <AlbumHead
+        id="biblioteca-title"
+        title="Biblioteca fotográfica"
+        text="Salidas pedagógicas, ferias de ciencia, cultura y celebraciones: una selección de los mejores momentos de cada año."
+        count={libraryTotal}
+        icon="camera"
+      />
       <ul class="years">
         {LIBRARY.map((y) => {
           const cover = y.events[0].photos[0];
@@ -108,12 +101,7 @@ const gallerySchema = {
     </div>
   </section>
 
-  <section class="section privacy" aria-label="Uso de las fotos">
-    <div class="wrap note card t-sky">
-      <Sticker name="shield" size={44} />
-      <p>Las fotos se publican con autorización de las familias y sin nombres de los estudiantes. Si necesitas que retiremos una imagen, <a href="/contacto/">escríbenos</a> y lo hacemos de inmediato.</p>
-    </div>
-  </section>
+  <PhotoNotice />
 
   <NextSteps items={['noticias', 'bandas', 'admisiones']} />
 
@@ -121,22 +109,7 @@ const gallerySchema = {
 </Base>
 
 <style>
-  /* Navegación por álbumes */
-  .albums-nav ul { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chip-link {
-    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.9rem 0.35rem 0.5rem;
-    border-radius: 14px; background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
-    color: var(--navy); font-weight: 800; font-size: 0.88rem; text-decoration: none; transition: transform 0.15s, border-color 0.15s;
-  }
-  .chip-link:hover, .chip-link:focus-visible { transform: translateY(-2px); border-color: var(--c); }
-
-  /* Encabezado de álbum */
   .album { scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .album-head { display: flex; align-items: center; gap: 1rem; margin-bottom: clamp(1.2rem, 3vw, 2rem); }
-  .album-head h2 { font-size: var(--step-3); margin: 0; }
-  .album-head p { margin: 0.2rem 0 0; color: var(--muted); max-width: 60ch; }
-  .album-head .count { margin-left: auto; flex: none; padding: 0.3rem 0.75rem; border-radius: 10px; background: var(--l); color: var(--ct); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
-  @media (max-width: 640px) { .album-head { flex-wrap: wrap; } .album-head .count { margin-left: 0; } }
 
   /* Biblioteca por año */
   .years { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.9rem, 2vw, 1.4rem); grid-template-columns: 1fr; }
@@ -153,8 +126,5 @@ const gallerySchema = {
   .year-go { margin-top: auto; padding-top: 0.4rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 800; color: var(--navy); }
   .year-link:hover .year-go, .year-link:focus-visible .year-go { text-decoration: underline; text-underline-offset: 3px; }
 
-  .note { display: flex; align-items: center; gap: 1rem; max-width: 860px; }
-  .note p { margin: 0; color: var(--ink-2); }
-  .privacy { padding-block: 0 var(--section); }
-  @media (prefers-reduced-motion: reduce) { .chip-link, .year-link :global(img) { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .year-link :global(img) { transition: none; } }
 </style>

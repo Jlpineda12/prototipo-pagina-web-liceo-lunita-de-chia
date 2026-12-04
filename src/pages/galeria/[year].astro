@@ -9,6 +9,9 @@ import Sticker from '@/components/Sticker.astro';
 import Icon from '@/components/Icon.astro';
 import NextSteps from '@/components/NextSteps.astro';
 import PhotoGrid from '@/components/PhotoGrid.astro';
+import ChipNav from '@/components/ChipNav.astro';
+import AlbumHead from '@/components/AlbumHead.astro';
+import PhotoNotice from '@/components/PhotoNotice.astro';
 import GalleryLightbox from '@/components/GalleryLightbox.astro';
 import { LIBRARY, libraryCount, type LibraryYear } from '@/data/biblioteca';
 import { withFull, imageObjects } from '@/lib/gallery';
@@ -54,26 +57,14 @@ const schema = {
     theme={y.theme}
     pose="celebra"
   >
-    <nav class="albums-nav" aria-label={`Eventos de ${y.year}`}>
-      <ul>
-        {events.map((e) => (
-          <li><a class="chip-link" href={`#${e.id}`}>{e.title}</a></li>
-        ))}
-      </ul>
-    </nav>
+    <ChipNav label={`Eventos de ${y.year}`} items={events.map((e) => ({ href: `#${e.id}`, label: e.title }))} />
   </PageHero>
 
   <section class={`section ${y.theme}`} aria-label={`Eventos de ${y.year}`}>
     <div class="wrap events">
       {events.map((e, ei) => (
         <article id={e.id} class="event" aria-labelledby={`${e.id}-title`}>
-          <header class="album-head">
-            <div>
-              <h2 id={`${e.id}-title`}>{e.title}</h2>
-              <p>{e.text}</p>
-            </div>
-            <span class="count">{e.photos.length} {e.photos.length === 1 ? 'foto' : 'fotos'}</span>
-          </header>
+          <AlbumHead id={`${e.id}-title`} title={e.title} text={e.text} count={e.photos.length} compact />
           <PhotoGrid photos={e.photos} album={e.title} eager={ei === 0 ? 2 : 0} caps={false} />
           {e.news && <a class="news-link" href={`/noticias/${e.news}/`}>Leer la noticia<span class="sr-only">: {e.title}</span> <Icon name="arrow" /></a>}
         </article>
@@ -97,12 +88,7 @@ const schema = {
     </div>
   </section>
 
-  <section class="section privacy" aria-label="Uso de las fotos">
-    <div class="wrap note card t-sky">
-      <Sticker name="shield" size={44} />
-      <p>Las fotos se publican con autorización de las familias y sin nombres de los estudiantes. Si necesitas que retiremos una imagen, <a href="/contacto/">escríbenos</a> y lo hacemos de inmediato.</p>
-    </div>
-  </section>
+  <PhotoNotice />
 
   <NextSteps items={['noticias', 'admisiones', 'contacto']} />
 
@@ -110,21 +96,8 @@ const schema = {
 </Base>
 
 <style>
-  .albums-nav ul { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .chip-link {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.9rem;
-    border-radius: 14px; background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
-    color: var(--navy); font-weight: 800; font-size: 0.85rem; text-decoration: none; transition: transform 0.15s, border-color 0.15s;
-  }
-  .chip-link:hover, .chip-link:focus-visible { transform: translateY(-2px); border-color: var(--c); }
-
   .events { display: grid; gap: clamp(2.4rem, 5vw, 3.6rem); }
   .event { scroll-margin-top: calc(var(--header-h) + 1rem); }
-  .album-head { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: clamp(0.9rem, 2vw, 1.3rem); padding-bottom: 0.7rem; border-bottom: 3px dashed var(--line); }
-  .album-head h2 { font-size: var(--step-2); margin: 0; }
-  .album-head p { margin: 0.2rem 0 0; color: var(--muted); max-width: 60ch; }
-  .album-head .count { margin-left: auto; flex: none; padding: 0.3rem 0.75rem; border-radius: 10px; background: var(--l); color: var(--ct); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
-  @media (max-width: 640px) { .album-head { flex-wrap: wrap; } .album-head .count { margin-left: 0; } }
 
   .news-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.8rem; min-height: 44px; font-weight: 800; color: var(--navy); text-underline-offset: 3px; }
   .news-link:hover, .news-link:focus-visible { text-decoration: underline; color: var(--ct); }
@@ -134,8 +107,4 @@ const schema = {
   .more p { margin: 0.3rem 0 0; color: var(--muted); }
   .more-links { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
 
-  .note { display: flex; align-items: center; gap: 1rem; max-width: 860px; }
-  .note p { margin: 0; color: var(--ink-2); }
-  .privacy { padding-block: 0 var(--section); }
-  @media (prefers-reduced-motion: reduce) { .chip-link { transition: none; } }
 </style>

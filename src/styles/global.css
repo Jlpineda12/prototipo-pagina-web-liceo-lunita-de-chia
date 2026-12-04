@@ -114,6 +114,8 @@ strong { font-weight: 800; color: var(--ink); }
   display: inline-flex; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem;
   font-size: 0.82rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sky-ink);
 }
+/* Con un tema (.t-*), el rótulo toma el color de texto de ese tema. */
+.kicker[class*='t-'] { color: var(--ct); }
 .kicker .dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
 
 .section-head { max-width: 720px; margin-bottom: clamp(2rem, 4vw, 3.2rem); }

@@ -8,8 +8,16 @@ category: Logros
 legacyUrl: /nuestra-estudiante-sara-parra-ha-sido-reconocida-por-american-elite-school-con-la-beca-latam/
 ---
 
-Nuestra estudiante **Sara Parra** fue reconocida por **American Elite School** con la **beca LATAM** y el galardón **Honor Academic Excellence AES**.
+¡Celebramos un hito inolvidable en nuestra historia educativa!
 
-El mérito no fue solo su excelencia académica: Sara tomó la iniciativa de postularse, grabó su video y convenció a la institución con su voz y su determinación.
+Nuestra estudiante **Sara Parra** fue reconocida por **American Elite School** con la **beca LATAM** y el galardón **Honor Academic Excellence AES**. El mérito no fue solo su excelencia académica: Sara tomó la iniciativa de postularse, grabó su video y convenció a la institución con su voz y su determinación.
 
-Su logro marcó el inicio de una nueva etapa para el colegio, la **doble titulación internacional**, a la que desde entonces se han sumado otros estudiantes dispuestos a asumir el reto.
+## El comienzo de la doble titulación en Lunita
+
+Este logro marcó el inicio de una nueva era para el Liceo Lunita de Chía: la **doble titulación internacional**. Desde entonces, otros estudiantes se han unido a este reto, sabiendo que no se trata solo de una oportunidad, sino de un compromiso.
+
+El programa no es para todos: es para quienes sueñan en grande y están dispuestos a luchar por ese sueño; para quienes comprenden que se requiere más tiempo, más esfuerzo, más disciplina y una visión clara de futuro. Asumir una doble titulación es decidir crecer, madurar y enfrentar nuevos desafíos con valentía.
+
+Felicitamos con el alma a Sara, a su familia y a todos los estudiantes que se han atrevido a dar este paso. Hoy sembramos esperanza, pero también responsabilidad. ¡Esto apenas comienza!
+
+Conoce más sobre el programa en [doble titulación con American Elite School](/noticias/doble-titulacion-american-elite-school/).

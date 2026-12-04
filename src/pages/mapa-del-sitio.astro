@@ -17,7 +17,7 @@ const extra = [
 
 <Base title="Mapa del sitio" description="Todas las secciones y páginas del sitio web del Liceo Lunita de Chía en un solo lugar." breadcrumbs={[{ name: 'Mapa del sitio', href: '/mapa-del-sitio/' }]}>
   <PageHero kicker="Navegación" title='Mapa <span class="hl">del sitio</span>' lead="Todo el sitio en una sola vista. Si no encuentras algo, usa el buscador." crumbs={[{ name: 'Mapa del sitio', href: '/mapa-del-sitio/' }]} theme="t-blue" pose="buscar">
-    <button type="button" class="btn sky" data-open-search style="margin-top:1.4rem"><Icon name="search" /> Abrir buscador</button>
+    <button type="button" class="btn sky open-search" data-open-search><Icon name="search" /> Abrir buscador</button>
   </PageHero>
   <section class="section">
     <div class="wrap grid cols-3">
@@ -34,6 +34,7 @@ const extra = [
 </Base>
 
 <style>
+  .open-search { margin-top: 1.4rem; }
   .card { border-top: 6px solid var(--c); }
   h2 { font-size: var(--step-1); }
   h2 a { color: var(--navy); text-decoration: none; }

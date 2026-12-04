@@ -110,9 +110,18 @@ RewriteRule ^semana-stheami-2026/?$ /noticias/semana-stheami-2026/ [R=301,L,NE]
 RewriteRule ^hoy-vivimos-una-experiencia-inolvidable-en-la-planta-bimbo/?$ /noticias/visita-planta-bimbo-2026/ [R=301,L,NE]
 RewriteRule ^memorias-del-barro-de-oceanos-a-civilizaciones/?$ /noticias/memorias-del-barro/ [R=301,L,NE]
 
-# Caché larga para recursos con hash
+# Caché (Apache 2.4)
+# - /assets/: Astro pone una huella en el nombre, así que pueden guardarse un año sin riesgo.
+# - Archivos de /public (logos, íconos, audio): conservan su nombre al cambiar; un día y revalidar.
+# - HTML: siempre se revalida para que los cambios se vean de inmediato.
 <IfModule mod_headers.c>
-  <FilesMatch "\.(js|css|woff2|webp|avif|svg|png|jpg)$">
+  <If "%{REQUEST_URI} =~ m#/assets/#">
     Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
+  </If>
+  <ElseIf "%{REQUEST_URI} =~ m#\.(svg|png|jpe?g|webp|avif|ico|mp3|woff2|webmanifest)$#">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </ElseIf>
+  <Else>
+    Header set Cache-Control "no-cache"
+  </Else>
 </IfModule>

@@ -6,7 +6,12 @@
  * - `data-track`: se inclina suavemente hacia el cursor.
  */
 type Anim = 'intro' | 'idle' | 'hello' | 'hop' | 'party' | 'loading' | 'sleep';
-type LunitaApi = { tap: () => void; celebrate: (on: boolean) => void; play: (a: Anim) => void };
+export type LunitaApi = { tap: () => void; celebrate: (on: boolean) => void; play: (a: Anim) => void };
+
+// Cada instancia expone su API en el elemento para que otros componentes (hero, sistema STHEAMI) la controlen.
+declare global {
+  interface HTMLElement { __lunita?: LunitaApi }
+}
 
 const ONE_SHOT: Partial<Record<Anim, number>> = { intro: 1950, hello: 1250, hop: 1000 };
 let started = false;
@@ -50,7 +55,7 @@ export function initLunitas() {
       celebrate: (on) => play(on ? 'party' : base),
       play: (a) => play(a),
     };
-    (el as any).__lunita = api;
+    el.__lunita = api;
     el.addEventListener('pointerenter', () => { if (!reduce && base === 'idle' && svg.dataset.anim === 'idle') play('hello'); });
     el.addEventListener('click', api.tap);
 

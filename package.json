@@ -6,11 +6,12 @@
   "description": "Prototipo página web Liceo Lunita de Chía",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/build-redirects.mjs && astro build",
+    "build": "node scripts/build-redirects.mjs && astro build && node scripts/build-headers.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "brand": "node scripts/build-brand.mjs",
-    "redirects": "node scripts/build-redirects.mjs"
+    "redirects": "node scripts/build-redirects.mjs",
+    "headers": "node scripts/build-headers.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
