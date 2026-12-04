@@ -49,6 +49,11 @@ const { kicker, title, lead, crumbs = [], pose = 'hola', theme = 't-sky' } = Ast
     .mascot { order: 0; }
     .mascot :global(.lunita) { width: clamp(175px, 24vw, 230px); }
   }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .inner { grid-template-columns: 1fr auto; gap: 1.2rem; }
+    .mascot { order: 0; }
+    .mascot :global(.lunita) { width: 110px; }
+  }
   .kicker { color: var(--ct); }
   h1 { font-size: var(--step-5); max-width: 18ch; margin-bottom: 0.8rem; }
   .lead { font-size: var(--step-1); max-width: 56ch; color: var(--ink-2); line-height: 1.5; margin: 0; }

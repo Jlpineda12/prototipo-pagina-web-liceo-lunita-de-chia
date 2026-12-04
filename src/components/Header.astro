@@ -167,6 +167,11 @@ const isActive = (href: string, children?: { href: string }[]) =>
     .tabbar { display: none; }
     :global(body) { padding-bottom: 0; }
   }
+  /* Celular en horizontal: la barra inferior quitaría media pantalla; el encabezado ya tiene buscar, Matrícula y menú */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .tabbar { display: none; }
+    :global(body) { padding-bottom: 0; }
+  }
   @media (min-width: 1180px) and (max-width: 1320px) { .search-btn .lbl, .search-btn kbd { display: none !important; } .brand-text span { display: none; } }
   @media (min-width: 1180px) {
     .nav-desktop { display: block; }

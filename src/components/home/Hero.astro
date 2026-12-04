@@ -300,6 +300,19 @@ const PLACE: Record<string, { z: number; dir: number[] }> = {
     .s-humanidades, .s-inclusion, .s-matematicas { --w: min(19vw, 92px); bottom: 8.2rem; }
     .s-inclusion { bottom: 7.6rem; }
   }
+  /* Celular en horizontal: Lunita y los objetos se achican para que el titular quepa en la pantalla */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero { min-height: 0; padding-top: calc(var(--header-h) + 1.2rem) !important; padding-bottom: 10rem !important; }
+    .luni-wrap { width: 104px; }
+    .title { font-size: clamp(1.9rem, 5vw, 2.6rem); }
+    .s-ciencia, .s-tecnologia, .s-artes, .s-ingenieria, .s-humanidades, .s-matematicas { --w: min(10vw, 84px); }
+    .s-ciencia, .s-tecnologia { top: calc(var(--header-h) + 1rem); }
+    .s-artes, .s-ingenieria { top: calc(var(--header-h) + 1rem + min(11vw, 92px)); }
+    .s-ciencia, .s-artes { left: 4%; } .s-tecnologia, .s-ingenieria { right: 4%; }
+    .s-humanidades, .s-matematicas { top: auto; bottom: 8.6rem; }
+    .s-humanidades { left: 12%; } .s-matematicas { right: 12%; }
+    .s-inclusion { display: none; }
+  }
   @media (prefers-reduced-motion: reduce) {
     .float, .sat, :global(.js) .sat i, :global(.js) .orb, :global(.js) .pop, :global(.js) .halo, :global(.js) .l1, :global(.js) .l2, :global(.js) .lead, :global(.js) .ctas { animation: none !important; opacity: 1; transform: none; }
     :global(.js) .orb:not(.dash) { stroke-dashoffset: 0; }
