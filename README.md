@@ -60,7 +60,7 @@ category: Noticias
 Texto de la noticia en Markdown.
 ```
 
-Pon la foto en `src/assets/noticias/`. Las categorías válidas están en `src/lib/categories.ts`. Con `hito: true` aparece en la línea de tiempo de la historia.
+Pon la foto en `src/assets/noticias/`. Si el título pasa de 60 caracteres, agrega `seoTitle` con una versión corta para Google. Las categorías válidas están en `src/lib/categories.ts`. Con `hito: true` aparece en la línea de tiempo de la historia.
 
 **Agregar fotos a la galería.**
 
@@ -68,7 +68,7 @@ Pon la foto en `src/assets/noticias/`. Las categorías válidas están en `src/l
 - Biblioteca por año: fotos en `src/assets/galeria/eventos/<año>/<evento>/<evento>-1.jpg`, `-2.jpg`… y el evento en `src/data/biblioteca.ts`, con un texto alternativo por foto.
 - Fotos en JPG de máximo 1600 px de lado (2400 px para fotos de curso), sin metadatos de ubicación y sin nombres de estudiantes.
 
-**Agregar un aliado.** Logo en SVG sin fondo en `public/aliados/` y entrada en el mapa `L` de `src/pages/aliados.astro`.
+**Agregar un aliado.** Logo en SVG sin fondo en `public/aliados/`, entrada en `LOGOS` de `src/data/aliados.ts` y ubicación en el muro de `src/pages/aliados.astro` (y en la portada, `GlobalAlliances.astro`, si es un aliado principal).
 
 **Cambiar el menú.** `NAV` en `src/data/site.ts`. Alimenta el encabezado, el pie y el mapa del sitio.
 
@@ -78,7 +78,9 @@ Pon la foto en `src/assets/noticias/`. Las categorías válidas están en `src/l
 
 Cada `push` a `main` compila y publica en GitHub Pages (`.github/workflows/deploy.yml`) con `BASE_PATH=/prototipo-pagina-web-liceo-lunita-de-chia/`. Para el dominio final se compila sin `BASE_PATH` y se sube `dist/` al hosting.
 
-`scripts/build-headers.mjs` agrega a `dist/.htaccess` y `dist/_headers` los encabezados de seguridad: CSP con huellas SHA-256 de los scripts en línea, `nosniff`, HSTS y `Permissions-Policy`. GitHub Pages los ignora; sirven en el hosting final.
+`scripts/build-headers.mjs` agrega a `dist/.htaccess` y `dist/_headers` los encabezados de seguridad: CSP con huellas SHA-256 de los scripts en línea, `nosniff`, HSTS, `Permissions-Policy` y `Cross-Origin-Resource-Policy` (impide que otras webs incrusten nuestras fotos). Como GitHub Pages ignora esos archivos, la misma CSP se inserta también como `<meta>` en cada página.
+
+`robots.txt` bloquea los rastreadores que recopilan contenido para entrenar IA (el sitio publica fotos de menores); los buscadores siguen teniendo acceso. Las fotos del repositorio se guardan sin metadatos EXIF.
 
 ## Reglas de contenido
 

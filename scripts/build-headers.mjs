@@ -39,7 +39,8 @@ const csp = [
   "font-src 'self'",
   "media-src 'self'",
   "connect-src 'self'",
-  'frame-src https://www.youtube-nocookie.com',
+  // Videos (LiteYouTube) y mapa de /contacto/, que solo se cargan al pedirlos.
+  'frame-src https://www.youtube-nocookie.com https://maps.google.com https://www.google.com',
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -54,6 +55,11 @@ const headers = {
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
+  // Aísla la pestaña de ventanas de otros sitios y evita que otras webs incrusten
+  // nuestras fotos y archivos directamente (hotlinking). Los buscadores y las redes
+  // sociales que generan vistas previas no se ven afectados.
+  'Cross-Origin-Opener-Policy': 'same-origin',
+  'Cross-Origin-Resource-Policy': 'same-origin',
 };
 
 // Apache: `always` también cubre respuestas de error y redirecciones.
@@ -62,6 +68,15 @@ const apache =
   Object.entries(headers).map(([k, v]) => `  Header always set ${k} "${v}"`).join('\n') +
   `\n</IfModule>\n`;
 fs.appendFileSync(path.join(DIST, '.htaccess'), apache);
+
+// GitHub Pages no permite encabezados propios: se repite la política como <meta> en cada página
+// (sin frame-ancestors ni upgrade-insecure-requests, que el navegador ignora en <meta>).
+const metaCsp = csp.split('; ').filter((d) => !/^(frame-ancestors|upgrade-insecure-requests)/.test(d)).join('; ');
+for (const file of htmlFiles(DIST)) {
+  const html = fs.readFileSync(file, 'utf8');
+  if (html.includes('http-equiv="Content-Security-Policy"')) continue;
+  fs.writeFileSync(file, html.replace(/(<meta charset="[^"]*"\s*\/?>)/i, `$1<meta http-equiv="Content-Security-Policy" content="${metaCsp}">`));
+}
 
 // Netlify / Cloudflare Pages.
 fs.writeFileSync(

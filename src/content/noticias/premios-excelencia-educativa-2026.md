@@ -1,5 +1,6 @@
 ---
 title: "Premio a la Excelencia Educativa 2026: Mejor Trayectoria en Educación Integral y Transformadora"
+seoTitle: "Premio a la Excelencia Educativa 2026 para Lunita"
 description: "Un certamen europeo reconoció internacionalmente la trayectoria del Liceo Lunita de Chía."
 date: 2026-02-27
 cover: ../../assets/noticias/premios-excelencia-educativa-2026.webp

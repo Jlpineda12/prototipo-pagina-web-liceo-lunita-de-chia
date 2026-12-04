@@ -6,17 +6,20 @@
 import { Image } from 'astro:assets';
 import convenioFlorida from '@/assets/site/convenio-florida.jpeg';
 import Icon from '../Icon.astro';
+import { LOGOS, logoDims, logoSrc, type Logo } from '@/data/aliados';
 
+/** Logos visibles en la portada; la red completa está en /aliados/. */
 const ALLIES = [
-  { name: 'Florida Global University', tag: 'Bachillerato Internacional' },
-  { name: 'NASA Space Apps Challenge', tag: 'Ciencia y espacio' },
-  { name: 'Instituto de Astrobiología', tag: 'Investigación escolar' },
-  { name: 'Universidad de la Sabana', tag: 'Convenio académico' },
-  { name: 'Universidad Nacional', tag: 'Formación y retos' },
-  { name: 'Instruimos', tag: 'Preparación Saber 11' },
-  { name: 'Giroscopio · Grupo Enseña', tag: 'Innovación pedagógica' },
-  { name: 'Sport Tennis', tag: 'Bienestar deportivo' },
-];
+  [LOGOS.fgu, 'Bachillerato internacional'],
+  [LOGOS.aes, 'Doble titulación'],
+  [LOGOS.spaceapps, 'Hackatón de la NASA'],
+  [LOGOS.astro, 'Investigación escolar'],
+  [LOGOS.sabana, 'Orientación y becas'],
+  [LOGOS.unal, 'Pruebas y formación'],
+  [LOGOS.instruimos, 'Preparación Saber 11'],
+  [LOGOS.cervantes, 'Reconocimiento a egresados'],
+] as [Logo, string][];
+const totalAllies = Object.keys(LOGOS).length;
 
 const NASA_STOPS = [
   { year: '2024', place: 'Chía', desc: 'Sede y participación destacada' },
@@ -66,23 +69,22 @@ const NASA_STOPS = [
       <p class="kicker"><span class="dot"></span>Convenios y proyección global</p>
       <h2 id="global-title">De Chía <span class="hl">para el mundo</span></h2>
       <p>
-        Nuestros estudiantes conectan el aula con universidades, ciencia aeroespacial y certificación internacional. Gracias al convenio con
-        <strong>Florida Global University</strong> pueden optar por doble titulación de <strong>Bachillerato Internacional</strong> mientras viven retos reales como el <strong>NASA Space Apps Challenge</strong>.
+        Nuestros estudiantes conectan el aula con universidades, ciencia aeroespacial y certificación internacional. Gracias al convenio con <strong>Florida Global University</strong> pueden optar por doble titulación de <strong>Bachillerato Internacional</strong> mientras viven retos reales como el <strong>NASA Space Apps Challenge</strong>.
       </p>
 
       <p class="allies-label">Aliados y convenios activos</p>
       <ul class="allies">
-        {ALLIES.map((a) => (
-          <li>
-            <strong>{a.name}</strong>
-            <span>{a.tag}</span>
+        {ALLIES.map(([l, tag], i) => (
+          <li data-reveal="pop" style={`--d:${i % 4}`}>
+            <span class="logo"><img src={logoSrc(l)} alt={l.name} {...logoDims(l, 0.82)} loading="lazy" decoding="async" /></span>
+            <span class="tag">{tag}</span>
           </li>
         ))}
       </ul>
 
       <div class="actions">
         <a class="btn navy" href="/admisiones/">Conocer admisiones 2027 <Icon name="arrow" /></a>
-        <a class="link" href="/aliados/">Ver todos los aliados <Icon name="arrow" /></a>
+        <a class="link" href="/aliados/">Ver los {totalAllies} aliados <Icon name="arrow" /></a>
       </div>
     </div>
   </div>
@@ -152,22 +154,22 @@ const NASA_STOPS = [
     display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.55rem;
   }
   .allies li {
-    padding: 0.65rem 0.85rem;
-    border-radius: 14px;
+    padding: 0.7rem 0.6rem 0.6rem;
+    border-radius: 16px;
     background: #fff;
     border: 2px solid rgb(49 50 147 / 0.14);
     border-bottom-width: 4px;
-    display: grid; gap: 0.08rem;
+    display: grid; grid-template-rows: 1fr auto; gap: 0.35rem;
     transition: transform 0.2s var(--spring), border-color 0.2s;
   }
   .allies li:hover { transform: translateY(-2px); border-color: var(--blue); }
-  .allies strong { font-size: 0.88rem; color: var(--navy); line-height: 1.2; }
-  .allies span { font-size: 0.75rem; font-weight: 700; color: var(--muted); }
+  .logo { display: grid; place-items: center; min-height: 78px; }
+  .logo img { max-width: 100%; height: auto; }
+  .tag { text-align: center; font-size: 0.74rem; font-weight: 800; color: var(--navy); line-height: 1.25; }
 
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; margin-top: 1.4rem; }
 
-  @media (max-width: 520px) {
-    .nasa-stops { grid-template-columns: 1fr; }
-    .allies { grid-template-columns: 1fr; }
-  }
+  @media (min-width: 640px) and (max-width: 959px) { .allies { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 520px) { .nasa-stops { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) { .allies li { transition: none; } }
 </style>

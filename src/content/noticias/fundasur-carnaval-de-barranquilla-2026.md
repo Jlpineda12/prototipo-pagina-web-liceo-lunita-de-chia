@@ -1,5 +1,6 @@
 ---
 title: "La banda ganadora de Ciudad de la Luna llega al Carnaval de Barranquilla"
+seoTitle: "Banda de Ciudad de la Luna, al Carnaval de Barranquilla"
 description: "FUNDASUR, de Venezuela, ganadora del Festival Ciudad de la Luna 2025, se presentó en el Festival de Bandas del Carnaval de Barranquilla."
 date: 2026-02-07
 cover: ../../assets/noticias/fundasur-carnaval-de-barranquilla-2026.webp

@@ -1,5 +1,6 @@
 ---
 title: "Expositores y patrocinadores del XXVII Festival de Astronomía de Villa de Leyva"
+seoTitle: "Lunita en el XXVII Festival de Astronomía de Villa de Leyva"
 description: "Lunita llegó con stand propio al evento de divulgación científica más importante del país y volvió con sus familias en 2025 y 2026."
 date: 2024-03-15
 cover: ../../assets/noticias/festival-astronomia-villa-de-leyva-2024.jpg

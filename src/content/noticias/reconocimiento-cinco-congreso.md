@@ -1,5 +1,6 @@
 ---
 title: "Reconocimiento Internacional al Aporte Social CINCO para nuestra rectora"
+seoTitle: "Reconocimiento CINCO al aporte social para nuestra rectora"
 description: "Elizabet Barrera lo recibió en el Congreso de la República, donde se destacó el enfoque STHEAMI nacido en Lunita."
 date: 2025-10-08
 cover: ../../assets/noticias/reconocimiento-cinco-congreso.jpg

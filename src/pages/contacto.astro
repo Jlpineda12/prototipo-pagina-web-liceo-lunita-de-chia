@@ -54,11 +54,11 @@ const topics = ['Admisiones y matrículas', 'Información académica', 'Platafor
       <form class="card form" data-contact>
         <h2>Envíanos un mensaje</h2>
         <p class="muted">Al enviar se abrirá WhatsApp con tu mensaje listo. No guardamos tus datos en este sitio.</p>
-        <label>Nombre<input name="nombre" required autocomplete="name" /></label>
+        <label>Nombre<input name="nombre" required maxlength="80" autocomplete="name" /></label>
         <label>Tema
           <select name="tema">{topics.map((t) => <option>{t}</option>)}</select>
         </label>
-        <label>Mensaje<textarea name="mensaje" rows="4" required></textarea></label>
+        <label>Mensaje<textarea name="mensaje" rows="4" required maxlength="1200"></textarea></label>
         <div class="acts">
           <button class="btn green" type="submit"><Icon name="whatsapp" /> Enviar por WhatsApp</button>
           <button class="btn outline" type="button" data-mail><Icon name="mail" /> Enviar por correo</button>

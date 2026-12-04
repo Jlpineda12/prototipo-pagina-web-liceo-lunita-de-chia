@@ -21,7 +21,7 @@ const money = (n: number) => `$${n.toLocaleString('es-CO')}`;
 
 <Base
   title="Admisiones y matrículas 2027"
-  description="Matrículas 2027 en el Liceo Lunita de Chía: proceso de admisión en 4 pasos, costos de matrícula y pensión, requisitos y matrícula en línea por SIGA del 1 al 17 de diciembre de 2026."
+  description="Matrículas 2027 en el Liceo Lunita: admisión en 4 pasos, costos de matrícula y pensión, requisitos y matrícula en línea por SIGA del 1 al 17 de diciembre."
   breadcrumbs={[{ name: 'Admisiones', href: '/admisiones/' }]}
   schema={{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }}
 >

@@ -1,5 +1,6 @@
 ---
 title: "Misión Valkiria: la primera misión análoga a Marte con tripulación femenina latinoamericana"
+seoTitle: "Misión Valkiria: misión análoga a Marte en Chía"
 description: "Lunita fue aliado y anfitrión de la misión de 14 científicas de 8 países, y nuestras niñas entregaron el robot que las acompañaría."
 date: 2024-11-16
 cover: ../../assets/noticias/mision-valkiria-chia.jpg

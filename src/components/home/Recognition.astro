@@ -4,6 +4,17 @@ import premio from '@/assets/site/premio-excelencia.webp';
 import { PRESS, VIDEOS } from '@/data/site';
 import LiteYouTube from '../LiteYouTube.astro';
 import Icon from '../Icon.astro';
+import Sticker from '../Sticker.astro';
+
+/** Logros verificables: cada uno enlaza a la noticia que lo documenta. */
+const ACHIEVEMENTS = [
+  { year: '2023', icon: 'award', theme: 't-yellow', title: 'A+ Muy Superior en el ICFES', text: 'La clasificación más alta que otorga el ICFES por los resultados en las pruebas Saber 11.', href: '/noticias/icfes-muy-superior-2023/' },
+  { year: '2024', icon: 'globe', theme: 't-sky', title: 'Nominados a los mejores colegios del mundo', text: 'Nominación en los premios de T4 Education y entrada a su red educativa mundial.', href: '/noticias/nominados-mejores-colegios-del-mundo-t4/' },
+  { year: '2024–2025', icon: 'report', theme: 't-purple', title: 'Ranking Col-Sapiens', text: 'Sapiens Research nos incluye entre los mejores colegios de Colombia desde 2023.', href: '/noticias/ranking-col-sapiens/' },
+  { year: '2025', icon: 'hands', theme: 't-green', title: 'Reconocimiento CINCO en el Congreso', text: 'Premio al aporte social para nuestra rectora, que destacó el enfoque STHEAMI nacido en Lunita.', href: '/noticias/reconocimiento-cinco-congreso/' },
+  { year: '2023', icon: 'gear', theme: 't-orange', title: 'Primer puesto regional FIRST LEGO League', text: 'Nuestros equipos LunaBotics ganaron en Cundinamarca y clasificaron a la final nacional.', href: '/noticias/lunabotics-primer-puesto-regional-2023/' },
+  { year: '2025', icon: 'cap', theme: 't-red', title: 'Beca LATAM de American Elite School', text: 'Una estudiante ganó la beca y el galardón Honor Academic Excellence.', href: '/noticias/sara-parra-beca-latam/' },
+];
 ---
 
 <section class="section recog block block-yellow" aria-labelledby="recog-title">
@@ -24,6 +35,19 @@ import Icon from '../Icon.astro';
           ))}
         </ul>
       </div>
+    </div>
+    <div class="wins">
+      <h3>Logros que nos respaldan</h3>
+      <ul class="win-grid">
+        {ACHIEVEMENTS.map((a, i) => (
+          <li class={`card win ${a.theme}`} data-reveal style={`--d:${i % 3}`}>
+            <div class="win-head"><Sticker name={a.icon} size={42} /><span class="win-year">{a.year}</span></div>
+            <h4>{a.title}</h4>
+            <p>{a.text}</p>
+            <a class="link" href={a.href}>Leer la noticia<span class="sr-only">: {a.title}</span> <Icon name="arrow" /></a>
+          </li>
+        ))}
+      </ul>
     </div>
     <div class="videos">
       <h3>Míranos en acción</h3>
@@ -46,6 +70,17 @@ import Icon from '../Icon.astro';
   .press a:hover { border-color: var(--sky); }
   .outlet { font-weight: 900; color: var(--navy); min-width: 4.5rem; }
   .t { font-size: 0.95rem; color: var(--ink-2); font-weight: 600; line-height: 1.35; }
+  .wins { margin-top: clamp(3.5rem, 7vw, 5rem); }
+  .wins h3 { font-size: var(--step-2); margin-bottom: 1.2rem; }
+  .win-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.8rem, 2vw, 1.2rem); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .win-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .win-grid { grid-template-columns: repeat(3, 1fr); } }
+  .win { display: flex; flex-direction: column; gap: 0.45rem; padding: 1.1rem 1.2rem 1.2rem; border-bottom: 5px solid var(--c); }
+  .win-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; }
+  .win-year { padding: 0.25rem 0.7rem; border-radius: 10px; background: var(--l); color: var(--ct); font-weight: 900; font-size: 0.8rem; letter-spacing: 0.04em; }
+  .win h4 { margin: 0.2rem 0 0; font-size: 1.08rem; line-height: 1.25; color: var(--navy); }
+  .win p { margin: 0; color: var(--ink-2); font-size: 0.93rem; font-weight: 600; flex: 1; }
+  .win .link { margin-top: 0.2rem; }
   .videos { margin-top: clamp(3.5rem, 7vw, 5rem); }
   .videos h3 { font-size: var(--step-2); margin-bottom: 1.2rem; }
 </style>

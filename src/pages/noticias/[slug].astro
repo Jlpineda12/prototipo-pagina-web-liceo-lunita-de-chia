@@ -20,7 +20,7 @@ export const getStaticPaths = (async () => {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
-const { title, description, date, updated, cover, coverAlt, category } = post.data;
+const { title, seoTitle, description, date, updated, cover, coverAlt, category } = post.data;
 const url = new URL(`${import.meta.env.BASE_URL}noticias/${post.id}/`, Astro.site).href;
 const og = cover ? await getImage({ src: cover, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 78 }) : null;
 const mins = readingTime(post.body ?? '');
@@ -36,7 +36,7 @@ const eventPhotos = libEvent ? await withFull(libEvent.photos) : [];
 ---
 
 <Base
-  title={title}
+  title={seoTitle ?? title}
   description={description}
   type="article"
   image={og?.src}
@@ -70,7 +70,7 @@ const eventPhotos = libEvent ? await withFull(libEvent.photos) : [];
     </header>
     {cover && (
       <div class="wrap cover-wrap">
-        <figure class="cover card"><Image src={cover} alt={coverAlt} widths={[360, 600, 900, 1200]} sizes="(min-width: 1000px) 960px, calc(100vw - 32px)" loading="eager" fetchpriority="high" format="webp" quality={72} /></figure>
+        <figure class="cover card"><Image src={cover} alt={coverAlt} widths={[360, 480, 600, 750, 960, 1200]} sizes="(min-width: 1000px) 960px, calc(100vw - 32px)" loading="eager" fetchpriority="high" format="webp" quality={68} /></figure>
       </div>
     )}
     <div class="wrap narrow body">

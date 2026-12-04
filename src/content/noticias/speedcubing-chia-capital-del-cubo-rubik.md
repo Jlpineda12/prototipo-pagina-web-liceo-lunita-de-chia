@@ -1,6 +1,6 @@
 ---
 title: "Chía, capital del cubo Rubik: Lunita y el speedcubing latinoamericano"
-description: "Lunita organizó, junto a una empresa aliada, los torneos nacionales de cubo Rubik de 2016 y 2017 en Chía y recibió el Latin America Cubing Tour con campeones mundiales."
+description: "Lunita organizó con un aliado los torneos nacionales de cubo Rubik de 2016 y 2017 en Chía y recibió el Latin America Cubing Tour con campeones mundiales."
 date: 2017-06-28
 dateText: "2016 – 2017"
 cover: ../../assets/noticias/speedcubing-chia-2016-2017.jpg

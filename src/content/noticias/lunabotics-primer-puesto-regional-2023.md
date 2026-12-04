@@ -1,5 +1,6 @@
 ---
 title: "LunaBotics, primer puesto en el FIRST LEGO League Regional Cundinamarca"
+seoTitle: "LunaBotics, primer puesto en FIRST LEGO League regional"
 description: "Los dos equipos de robótica del colegio brillaron en la temporada Superpowered y volvieron a ganar cupo a la final nacional con Masterpiece."
 date: 2023-04-03
 cover: ../../assets/noticias/lunabotics-primer-puesto-regional-2023.webp

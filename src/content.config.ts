@@ -8,6 +8,8 @@ const noticias = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string(),
+      /** Título corto para buscadores (≤ 60 caracteres) cuando el titular es muy largo. */
+      seoTitle: z.string().max(60).optional(),
       description: z.string().max(200),
       date: z.coerce.date(),
       /** Texto de fecha cuando el día exacto no se conoce (p. ej. «2016»). */
