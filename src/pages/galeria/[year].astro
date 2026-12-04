@@ -1,0 +1,141 @@
+---
+/**
+ * Biblioteca fotográfica de un año: eventos con sus mejores fotos.
+ * Usa la misma rejilla y el mismo visor de /galeria/.
+ */
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Sticker from '@/components/Sticker.astro';
+import Icon from '@/components/Icon.astro';
+import NextSteps from '@/components/NextSteps.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
+import GalleryLightbox from '@/components/GalleryLightbox.astro';
+import { LIBRARY, libraryCount, type LibraryYear } from '@/data/biblioteca';
+import { withFull, imageObjects } from '@/lib/gallery';
+
+export function getStaticPaths() {
+  return LIBRARY.map((y) => ({ params: { year: y.year }, props: { y } }));
+}
+
+const { y } = Astro.props as { y: LibraryYear };
+const events = await Promise.all(y.events.map(async (e) => ({ ...e, photos: await withFull(e.photos) })));
+const total = libraryCount(y);
+const others = LIBRARY.filter((o) => o.year !== y.year);
+const path = `/galeria/${y.year}/`;
+const crumbs = [
+  { name: 'Vida escolar', href: '/noticias/' },
+  { name: 'Galería', href: '/galeria/' },
+  { name: y.year, href: path },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: `Biblioteca fotográfica ${y.year} del Liceo Lunita de Chía`,
+  description: y.intro,
+  url: new URL(path, Astro.site).href,
+  inLanguage: 'es-CO',
+  isPartOf: { '@type': 'ImageGallery', name: 'Galería del Liceo Lunita de Chía', url: new URL('/galeria/', Astro.site).href },
+  associatedMedia: events.flatMap((e) => imageObjects(e.photos, Astro.site)),
+};
+---
+
+<Base
+  title={`Fotos ${y.year}: biblioteca fotográfica de Lunita`}
+  description={`${total} fotos de ${y.year} en el Liceo Lunita de Chía. ${y.intro}`}
+  breadcrumbs={crumbs}
+  schema={schema}
+>
+  <PageHero
+    kicker="Biblioteca fotográfica"
+    title={`Lunita <span class="hl">${y.year}</span>`}
+    lead={`${y.intro} ${events.length} eventos y ${total} fotos.`}
+    crumbs={crumbs}
+    theme={y.theme}
+    pose="celebra"
+  >
+    <nav class="albums-nav" aria-label={`Eventos de ${y.year}`}>
+      <ul>
+        {events.map((e) => (
+          <li><a class="chip-link" href={`#${e.id}`}>{e.title}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </PageHero>
+
+  <section class={`section ${y.theme}`} aria-label={`Eventos de ${y.year}`}>
+    <div class="wrap events">
+      {events.map((e, ei) => (
+        <article id={e.id} class="event" aria-labelledby={`${e.id}-title`}>
+          <header class="album-head">
+            <div>
+              <h2 id={`${e.id}-title`}>{e.title}</h2>
+              <p>{e.text}</p>
+            </div>
+            <span class="count">{e.photos.length} {e.photos.length === 1 ? 'foto' : 'fotos'}</span>
+          </header>
+          <PhotoGrid photos={e.photos} album={e.title} eager={ei === 0 ? 2 : 0} caps={false} />
+          {e.news && <a class="news-link" href={`/noticias/${e.news}/`}>Leer la noticia<span class="sr-only">: {e.title}</span> <Icon name="arrow" /></a>}
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-2 t-orange" aria-labelledby="more-title">
+    <div class="wrap more">
+      <Sticker name="camera" size={52} />
+      <div>
+        <h2 id="more-title">Más fotos de Lunita</h2>
+        <p>Explora otros años o vuelve a la galería principal con las fotos de curso 2026.</p>
+        <ul class="more-links">
+          {others.map((o) => (
+            <li><a class="btn sm" href={`/galeria/${o.year}/`}>Fotos {o.year} <Icon name="arrow" /></a></li>
+          ))}
+          <li><a class="btn sm outline" href="/galeria/">Galería principal <Icon name="arrow" /></a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section privacy" aria-label="Uso de las fotos">
+    <div class="wrap note card t-sky">
+      <Sticker name="shield" size={44} />
+      <p>Las fotos se publican con autorización de las familias y sin nombres de los estudiantes. Si necesitas que retiremos una imagen, <a href="/contacto/">escríbenos</a> y lo hacemos de inmediato.</p>
+    </div>
+  </section>
+
+  <NextSteps items={['noticias', 'admisiones', 'contacto']} />
+
+  <GalleryLightbox />
+</Base>
+
+<style>
+  .albums-nav ul { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip-link {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0.35rem 0.9rem;
+    border-radius: 14px; background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
+    color: var(--navy); font-weight: 800; font-size: 0.85rem; text-decoration: none; transition: transform 0.15s, border-color 0.15s;
+  }
+  .chip-link:hover, .chip-link:focus-visible { transform: translateY(-2px); border-color: var(--c); }
+
+  .events { display: grid; gap: clamp(2.4rem, 5vw, 3.6rem); }
+  .event { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .album-head { display: flex; align-items: flex-end; gap: 1rem; margin-bottom: clamp(0.9rem, 2vw, 1.3rem); padding-bottom: 0.7rem; border-bottom: 3px dashed var(--line); }
+  .album-head h2 { font-size: var(--step-2); margin: 0; }
+  .album-head p { margin: 0.2rem 0 0; color: var(--muted); max-width: 60ch; }
+  .album-head .count { margin-left: auto; flex: none; padding: 0.3rem 0.75rem; border-radius: 10px; background: var(--l); color: var(--ct); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  @media (max-width: 640px) { .album-head { flex-wrap: wrap; } .album-head .count { margin-left: 0; } }
+
+  .news-link { display: inline-flex; align-items: center; gap: 0.35rem; margin-top: 0.8rem; min-height: 44px; font-weight: 800; color: var(--navy); text-underline-offset: 3px; }
+  .news-link:hover, .news-link:focus-visible { text-decoration: underline; color: var(--ct); }
+
+  .more { display: flex; align-items: flex-start; gap: 1rem; }
+  .more h2 { font-size: var(--step-3); margin: 0; }
+  .more p { margin: 0.3rem 0 0; color: var(--muted); }
+  .more-links { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  .note { display: flex; align-items: center; gap: 1rem; max-width: 860px; }
+  .note p { margin: 0; color: var(--ink-2); }
+  .privacy { padding-block: 0 var(--section); }
+  @media (prefers-reduced-motion: reduce) { .chip-link { transition: none; } }
+</style>

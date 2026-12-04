@@ -1,0 +1,238 @@
+---
+/**
+ * Aliados y convenios: qué aporta cada alianza al estudiante + muro de logos + invitación a nuevas alianzas.
+ * Logos en /public/aliados/*.svg: vectoriales, sin fondo, saneados (sin scripts ni referencias externas).
+ * Cada dato sale de las noticias del sitio o del sitio oficial del colegio.
+ */
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Sticker from '@/components/Sticker.astro';
+import Icon from '@/components/Icon.astro';
+import NextSteps from '@/components/NextSteps.astro';
+import { SITE } from '@/data/site';
+
+type Logo = { file: string; name: string; ratio: number; url?: string };
+const L: Record<string, Logo> = {
+  fgu: { file: 'fgu.svg', name: 'Florida Global University', ratio: 0.999, url: 'https://floridaglobal.university/' },
+  aes: { file: 'aes.svg', name: 'American Elite School', ratio: 1.901 },
+  spaceapps: { file: 'space-apps.svg', name: 'NASA Space Apps Challenge', ratio: 2.451, url: 'https://www.spaceappschallenge.org/' },
+  astro: { file: 'astrobiologia.svg', name: 'Instituto de Astrobiología de Colombia', ratio: 2.533 },
+  sabana: { file: 'unisabana.svg', name: 'Universidad de La Sabana', ratio: 3.357, url: 'https://www.unisabana.edu.co/' },
+  unal: { file: 'unal.svg', name: 'Universidad Nacional de Colombia', ratio: 0.996, url: 'https://unal.edu.co/' },
+  cervantes: { file: 'unicervantes.svg', name: 'Fundación Universitaria Cervantes San Agustín', ratio: 3.619, url: 'https://unicervantes.edu.co/' },
+  instruimos: { file: 'instruimos.svg', name: 'Instruimos', ratio: 3.133, url: 'https://www.instruimos.com/' },
+  liyhi: { file: 'liyhi.svg', name: 'Liyhi', ratio: 3.322 },
+  creativos: { file: 'creativos-digitales.svg', name: 'Creativos Digitales', ratio: 6.234, url: 'https://www.creativosdigitales.co/' },
+  giroscopio: { file: 'giroscopio.svg', name: 'Giroscopio', ratio: 1.011 },
+  ensena: { file: 'grupo-ensena.svg', name: 'Grupo Enseña', ratio: 2.534 },
+  tennis: { file: 'sport-tennis.svg', name: 'Sport Tennis', ratio: 1.873 },
+};
+
+/** Tamaño óptico parejo: todos los logos ocupan más o menos la misma área visual. */
+const AREA = 7600;
+const dims = (l: Logo, k = 1) => ({ width: Math.round(Math.sqrt(AREA * l.ratio) * k), height: Math.round(Math.sqrt(AREA / l.ratio) * k) });
+const src = (l: Logo) => `/aliados/${l.file}`;
+
+const featured = [
+  {
+    logos: [L.fgu, L.aes], theme: 't-red', icon: 'cap', kicker: 'Internacional',
+    title: 'Bachillerato internacional y doble titulación',
+    text: 'Nuestros estudiantes pueden graduarse con el bachillerato colombiano y el High School Diploma de Estados Unidos.',
+    facts: ['2023 · Convenio de bachillerato internacional con Florida Global University', '2025 · Doble titulación con American Elite School', '2025 · Beca LATAM de American Elite School para una estudiante de Lunita'],
+    href: '/noticias/doble-titulacion-american-elite-school/',
+  },
+  {
+    logos: [L.spaceapps], theme: 't-sky', icon: 'rocket', kicker: 'Ciencia y espacio',
+    title: 'NASA Space Apps Challenge',
+    text: 'Lunita organiza en Chía el hackatón científico más grande del mundo, con apoyo del Ministerio TIC y la Gobernación.',
+    facts: ['2024 y 2025 · Sede del reto en Chía', '2025 · Lo llevamos a Neiva y al desierto de la Tatacoa', 'Niños, jóvenes, docentes y familias resolviendo retos de la NASA'],
+    href: '/noticias/nasa-space-apps-challenge-chia/',
+  },
+  {
+    logos: [L.astro], theme: 't-green', icon: 'atom', kicker: 'Investigación escolar',
+    title: 'Instituto de Astrobiología de Colombia',
+    text: 'La alianza que trajo la ciencia de primer nivel al colegio y llevó a nuestros docentes a la NASA.',
+    facts: ['2018 · Primer viaje de docentes colombianos a la NASA, en Florida', '2020 · Visita del astrónomo Seth Shostak (Instituto SETI)', '2023 · Visita del físico Michio Kaku'],
+    href: '/noticias/docentes-lunita-capacitacion-nasa/',
+  },
+  {
+    logos: [L.sabana], theme: 't-purple', icon: 'hands', kicker: 'Universidades',
+    title: 'Universidad de La Sabana',
+    text: 'Orientación profesional, becas y proyectos ambientales con una de las universidades más reconocidas del país.',
+    facts: ['2018 · Beca del 100 % en la universidad', '2022 · Encuentro de Líderes Ambientales (Rescate Río Bogotá)', '2025 · Open Campus para noveno, décimo y once'],
+    href: '/noticias/open-campus-universidad-de-la-sabana-2025/',
+  },
+];
+
+const wall = [
+  { title: 'Internacional y ciencia', theme: 't-red', items: [[L.fgu, 'Bachillerato internacional'], [L.aes, 'Doble titulación'], [L.spaceapps, 'Hackatón de la NASA'], [L.astro, 'Investigación escolar']] },
+  { title: 'Universidades', theme: 't-purple', items: [[L.sabana, 'Orientación y becas'], [L.unal, 'Pruebas y formación'], [L.cervantes, 'Reconocimiento a egresados']] },
+  { title: 'Plataformas y pedagogía', theme: 't-sky', items: [[L.instruimos, 'Preparación Saber 11'], [L.liyhi, 'Plataforma académica'], [L.creativos, 'Creatividad digital'], [L.giroscopio, 'Innovación pedagógica'], [L.ensena, 'Formación docente']] },
+  { title: 'Bienestar', theme: 't-green', items: [[L.tennis, 'Deporte y bienestar']] },
+] as { title: string; theme: string; items: [Logo, string][] }[];
+
+const ways = [
+  { icon: 'cap', theme: 't-purple', title: 'Universidades', text: 'Charlas de orientación, visitas a campus, becas y preuniversitarios para décimo y once.' },
+  { icon: 'megaphone', theme: 't-red', title: 'Empresas y marcas', text: 'Patrocinio del Festival Internacional de Bandas, ferias de ciencia y eventos deportivos.' },
+  { icon: 'flask', theme: 't-sky', title: 'Ciencia y tecnología', text: 'Visitas de expertos, retos de robótica, semilleros y proyectos con estudiantes.' },
+  { icon: 'globe', theme: 't-green', title: 'Internacional', text: 'Intercambios, inmersiones culturales y programas de doble titulación.' },
+];
+
+const waText = encodeURIComponent('Hola, quiero proponer una alianza con el Liceo Lunita de Chía.');
+const mailHref = `mailto:${SITE.email}?subject=${encodeURIComponent('Propuesta de alianza con el Liceo Lunita de Chía')}`;
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'Aliados y convenios del Liceo Lunita de Chía',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  inLanguage: 'es-CO',
+  about: { '@id': `${SITE.url}/#colegio` },
+  mentions: Object.values(L).map((l) => ({ '@type': 'Organization', name: l.name, ...(l.url ? { url: l.url } : {}) })),
+};
+---
+
+<Base
+  title="Aliados y convenios: universidades, NASA Space Apps y doble titulación"
+  description="Conoce los aliados del Liceo Lunita de Chía: doble titulación con Florida Global University y American Elite School, NASA Space Apps Challenge, Instituto de Astrobiología, Universidad de La Sabana y más."
+  breadcrumbs={[{ name: 'El Cole', href: '/el-cole/' }, { name: 'Aliados y convenios', href: '/aliados/' }]}
+  schema={schema}
+>
+  <PageHero
+    kicker="Convenios y proyección"
+    title='Aliados que <span class="hl">abren puertas</span>'
+    lead="Universidades, ciencia aeroespacial y programas internacionales que convierten el aula en un trampolín al mundo."
+    crumbs={[{ name: 'El Cole', href: '/el-cole/' }, { name: 'Aliados y convenios', href: '/aliados/' }]}
+    theme="t-sky"
+    pose="espacio"
+  >
+    <p class="hero-ctas">
+      <a class="btn" href="#sumate">Quiero ser aliado <Icon name="arrow" /></a>
+      <a class="btn outline" href="#red">Ver todos los aliados</a>
+    </p>
+  </PageHero>
+
+  <section class="section" aria-labelledby="dest-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker"><span class="dot"></span>Lo que ganan nuestros estudiantes</p>
+        <h2 id="dest-title">Convenios <span class="hl">destacados</span></h2>
+      </div>
+      <ul class="featured">
+        {featured.map((f, i) => (
+          <li class={`card f-card ${f.theme}`} data-reveal style={`--d:${i}`}>
+            <div class="f-logos">
+              {f.logos.map((l) => <img src={src(l)} alt={l.name} {...dims(l, 1.3)} loading="lazy" decoding="async" />)}
+            </div>
+            <p class="chip"><Sticker name={f.icon} size={20} tile={false} /> {f.kicker}</p>
+            <h3>{f.title}</h3>
+            <p class="f-text">{f.text}</p>
+            <ul class="facts">{f.facts.map((t) => <li><Icon name="check" size={18} /> <span>{t}</span></li>)}</ul>
+            <a class="link" href={f.href}>Leer la historia <Icon name="arrow" /></a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="red" class="section red" aria-labelledby="red-title">
+    <div class="wrap">
+      <div class="section-head center">
+        <p class="kicker"><span class="dot"></span>Red de aliados</p>
+        <h2 id="red-title">Una red de <span class="hl">{Object.keys(L).length} aliados</span></h2>
+      </div>
+      {wall.map((g) => (
+        <div class={`group ${g.theme}`}>
+          <h3 class="g-title">{g.title}</h3>
+          <ul class="logos">
+            {g.items.map(([l, tag], i) => (
+              <li data-reveal="pop" style={`--d:${i}`}>
+                <span class="logo-box"><img src={src(l)} alt={l.name} {...dims(l)} loading="lazy" decoding="async" /></span>
+                <span class="tag">{tag}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <p class="tm">Los logotipos son marcas de sus respectivas organizaciones y se muestran para identificar cada alianza.</p>
+    </div>
+  </section>
+
+  <section id="sumate" class="section" aria-labelledby="sumate-title">
+    <div class="wrap">
+      <div class="join card t-yellow">
+        <div class="join-copy">
+          <p class="kicker"><span class="dot"></span>Alianzas nuevas</p>
+          <h2 id="sumate-title">¿Quieres ser <span class="hl">aliado de Lunita</span>?</h2>
+          <p>Más de 25 años formando estudiantes en Chía, con banda marcial, robótica, el NASA Space Apps Challenge y un festival internacional de bandas. Construyamos juntos experiencias que dejen huella.</p>
+          <p class="join-ctas">
+            <a class="btn green" href={`https://wa.me/${SITE.whatsapp}?text=${waText}`} target="_blank" rel="noopener noreferrer"><Icon name="whatsapp" /> Proponer por WhatsApp</a>
+            <a class="btn outline" href={mailHref}><Icon name="mail" /> Escribir un correo</a>
+          </p>
+        </div>
+        <ul class="ways">
+          {ways.map((w) => (
+            <li class={w.theme}>
+              <Sticker name={w.icon} size={44} />
+              <div><strong>{w.title}</strong><span>{w.text}</span></div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <NextSteps items={['niveles', 'bandas', 'admisiones']} />
+</Base>
+
+<style>
+  .hero-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0 0; }
+
+  /* Convenios destacados */
+  .featured { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(1rem, 2vw, 1.5rem); }
+  @media (min-width: 820px) { .featured { grid-template-columns: repeat(2, 1fr); } }
+  .f-card { display: flex; flex-direction: column; gap: 0.7rem; border-top: 6px solid var(--c); }
+  .f-logos { display: flex; align-items: center; gap: 1.4rem; min-height: 120px; padding-bottom: 0.4rem; }
+  .f-logos img { max-width: 46%; height: auto; }
+  .f-logos img:only-child { max-width: 70%; }
+  .f-card .chip { margin: 0; align-self: flex-start; }
+  .f-card h3 { font-size: var(--step-2); margin: 0; }
+  .f-text { margin: 0; color: var(--ink-2); line-height: 1.55; }
+  .facts { list-style: none; margin: 0.2rem 0 0.4rem; padding: 0; display: grid; gap: 0.45rem; }
+  .facts li { display: flex; gap: 0.5rem; align-items: flex-start; font-size: 0.95rem; color: var(--ink-2); }
+  .facts :global(svg) { flex: none; margin-top: 0.15rem; color: var(--ct); }
+  .f-card .link { margin-top: auto; color: var(--ct); }
+
+  /* Muro de logos: sin cajas blancas, sobre fondo cielo */
+  .red { background: var(--sky-l); }
+  .group + .group { margin-top: clamp(1.6rem, 3vw, 2.4rem); }
+  .g-title { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ct); margin: 0 0 0.9rem; }
+  .g-title::before { content: ''; width: 22px; height: 6px; border-radius: 6px; background: var(--c); }
+  .logos { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.7rem, 1.6vw, 1.1rem); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 640px) { .logos { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .logos { grid-template-columns: repeat(5, 1fr); } }
+  .logos li {
+    display: grid; grid-template-rows: 1fr auto; gap: 0.5rem; padding: 1rem 0.8rem 0.8rem; border-radius: 20px;
+    border: 2px solid rgb(15 23 71 / 0.08); background: rgb(255 255 255 / 0.4);
+    transition: transform 0.2s var(--ease), border-color 0.2s, background 0.2s;
+  }
+  .logos li:hover { transform: translateY(-3px); border-color: var(--c); background: rgb(255 255 255 / 0.65); }
+  .logo-box { display: grid; place-items: center; min-height: 104px; }
+  .logo-box img { max-width: 100%; height: auto; }
+  .tag { text-align: center; font-size: 0.78rem; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .tm { margin: clamp(1.4rem, 3vw, 2rem) 0 0; text-align: center; font-size: 0.82rem; color: var(--muted); }
+
+  /* Súmate */
+  .join { display: grid; gap: clamp(1.4rem, 3vw, 2.4rem); background: var(--yellow-l); border-color: var(--yellow); }
+  @media (min-width: 960px) { .join { grid-template-columns: 1.05fr 1fr; align-items: center; } }
+  .join h2 { font-size: var(--step-4); margin: 0.2rem 0 0.6rem; }
+  .join-copy > p:not(.kicker) { color: var(--ink-2); line-height: 1.6; }
+  .join-ctas { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 1.2rem; }
+  .ways { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.8rem; }
+  @media (min-width: 560px) and (max-width: 959px) { .ways { grid-template-columns: repeat(2, 1fr); } }
+  .ways li { display: flex; gap: 0.8rem; align-items: flex-start; padding: 0.9rem; border-radius: 18px; background: #fff; border: 2px solid var(--line); }
+  .ways strong { display: block; color: var(--navy); }
+  .ways span { display: block; font-size: 0.92rem; color: var(--ink-2); line-height: 1.45; margin-top: 0.15rem; }
+
+  @media (prefers-reduced-motion: reduce) { .logos li { transition: none; } }
+</style>

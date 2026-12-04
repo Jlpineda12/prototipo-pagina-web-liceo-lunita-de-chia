@@ -6,28 +6,28 @@ import PageHero from '@/components/PageHero.astro';
 import Icon from '@/components/Icon.astro';
 import NextSteps from '@/components/NextSteps.astro';
 import convenio from '@/assets/site/convenio-florida.jpeg';
-import fotoPreescolar from '@/assets/niveles/preescolar.jpg';
-import fotoPrimaria from '@/assets/niveles/primaria.jpg';
-import fotoBachillerato from '@/assets/niveles/bachillerato.jpg';
+import fotoPreescolar from '@/assets/galeria/cursos-2026/transicion-2026.jpg';
+import fotoPrimaria from '@/assets/galeria/cursos-2026/quinto-2026.jpg';
+import fotoBachillerato from '@/assets/galeria/cursos-2026/noveno-2026.jpg';
 
 const levels = [
   {
     id: 'preescolar', name: 'Preescolar', theme: 't-orange', grades: ['Jardín', 'Transición'], icon: 'sparkle',
     text: 'Los primeros pasos se dan jugando. Exploración, lenguaje, arte, música y movimiento en un ambiente lúdico, seguro y lleno de afecto.',
     focus: ['Desarrollo socioemocional', 'Lenguaje y pre-lectura', 'Arte, música y movimiento', 'Exploración del entorno'],
-    photo: fotoPreescolar, alt: 'Estudiantes de Jardín del Liceo Lunita de Chía con sus docentes en el patio del colegio',
+    photo: fotoPreescolar, alt: 'Foto de curso de Transición 2026 del Liceo Lunita de Chía: estudiantes con su uniforme y su docente en el patio',
   },
   {
     id: 'primaria', name: 'Primaria', theme: 't-green', grades: ['Primero', 'Segundo', 'Tercero', 'Cuarto', 'Quinto'], icon: 'book',
     text: 'Proyectos STHEAMI que despiertan la curiosidad: lectura, ciencia, matemáticas, tecnología y banda marcial para crecer con autonomía.',
     focus: ['Lectura y escritura', 'Pensamiento matemático', 'Ciencia y robótica', 'Valores y convivencia'],
-    photo: fotoPrimaria, alt: 'Estudiantes de grado primero del Liceo Lunita de Chía con su uniforme amarillo',
+    photo: fotoPrimaria, alt: 'Foto de curso de grado Quinto 2026 del Liceo Lunita de Chía en el patio del colegio',
   },
   {
     id: 'bachillerato', name: 'Bachillerato', theme: 't-sky', grades: ['Sexto', 'Séptimo', 'Octavo', 'Noveno', 'Décimo', 'Once'], icon: 'rocket',
     text: 'Rigor académico y proyecto de vida: PREICFES, tecnología, educación aeroespacial, convenio de bachillerato internacional y viajes pedagógicos en grado once.',
     focus: ['Preparación Pruebas Saber 11', 'Bachillerato internacional', 'Proyectos de investigación', 'Viajes pedagógicos'],
-    photo: fotoBachillerato, alt: 'Estudiantes de grado noveno del Liceo Lunita de Chía con su director de grupo',
+    photo: fotoBachillerato, alt: 'Foto de curso de grado Noveno 2026 del Liceo Lunita de Chía en el patio del colegio',
   },
 ];
 ---
@@ -51,7 +51,7 @@ const levels = [
           <ul class="grades" aria-label={`Grados de ${l.name}`}>{l.grades.map((g) => <li>{g}</li>)}</ul>
         </div>
         <div class="side">
-          <figure class="card pic level-pic"><Image src={l.photo} alt={l.alt} widths={[360, 560, 800]} sizes="(min-width: 960px) 40vw, calc(100vw - 32px)" format="webp" quality={68} loading="lazy" /></figure>
+          <figure class="card pic level-pic"><Image src={l.photo} alt={l.alt} widths={[360, 560, 800, 1100]} sizes="(min-width: 960px) 40vw, calc(100vw - 32px)" format="webp" quality={68} loading="lazy" /></figure>
           <div class="card focus">
             <h3>Enfoque del nivel</h3>
             <ul>{l.focus.map((f) => <li><span class="tick"><Icon name="check" size={16} /></span>{f}</li>)}</ul>
@@ -95,5 +95,5 @@ const levels = [
   .pic :global(img) { width: 100%; }
   .side { display: grid; gap: 1.2rem; }
   .level-pic { border-color: var(--c); }
-  .level-pic :global(img) { display: block; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+  .level-pic :global(img) { display: block; height: auto; }
 </style>

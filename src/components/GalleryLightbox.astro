@@ -1,0 +1,113 @@
+---
+/**
+ * Visor accesible para las rejillas de fotos (a[data-lb] dentro de [data-album]).
+ * <dialog> nativo: teclado (flechas, Esc), deslizar, foco que vuelve a la miniatura.
+ * Una sola instancia por página.
+ */
+import Icon from '@/components/Icon.astro';
+---
+
+<dialog class="lb" aria-labelledby="lb-cap">
+  <div class="lb-top">
+    <p class="lb-count" aria-live="polite"></p>
+    <a class="lb-hd btn sm" href="#" target="_blank" rel="noopener"><Icon name="download" /> Ver en alta resolución</a>
+    <button type="button" class="lb-btn lb-close" aria-label="Cerrar visor"><Icon name="close" /></button>
+  </div>
+  <figure>
+    <img class="lb-img" alt="" decoding="async" />
+    <figcaption id="lb-cap" class="lb-cap"></figcaption>
+  </figure>
+  <button type="button" class="lb-btn lb-prev" aria-label="Foto anterior"><Icon name="chevron" /></button>
+  <button type="button" class="lb-btn lb-next" aria-label="Foto siguiente"><Icon name="chevron" /></button>
+</dialog>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('dialog.lb');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const img = dlg.querySelector<HTMLImageElement>('.lb-img')!;
+    const cap = dlg.querySelector<HTMLElement>('.lb-cap')!;
+    const count = dlg.querySelector<HTMLElement>('.lb-count')!;
+    const hd = dlg.querySelector<HTMLAnchorElement>('.lb-hd')!;
+    let items: HTMLAnchorElement[] = [];
+    let idx = 0;
+    let opener: HTMLAnchorElement | null = null;
+
+    const show = (i: number) => {
+      idx = (i + items.length) % items.length;
+      const a = items[idx];
+      const thumb = a.querySelector('img');
+      img.classList.add('loading');
+      img.onload = () => img.classList.remove('loading');
+      img.src = a.href;
+      img.alt = thumb?.alt ?? '';
+      cap.textContent = a.dataset.caption ?? '';
+      const album = a.closest<HTMLElement>('[data-album]')?.dataset.album ?? '';
+      count.textContent = `${album} · ${idx + 1} de ${items.length}`;
+      hd.href = a.href;
+      // precarga la siguiente
+      const next = items[(idx + 1) % items.length];
+      if (next) new Image().src = next.href;
+    };
+
+    document.addEventListener('click', (e) => {
+      const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-lb]');
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      opener = a;
+      items = Array.from(a.closest('[data-album]')!.querySelectorAll<HTMLAnchorElement>('a[data-lb]'));
+      show(items.indexOf(a));
+      dlg.showModal();
+      document.documentElement.classList.add('lb-open');
+    }, true); // captura: se adelanta a la transición de páginas (PageLoader respeta defaultPrevented)
+
+    dlg.querySelector('.lb-prev')!.addEventListener('click', () => show(idx - 1));
+    dlg.querySelector('.lb-next')!.addEventListener('click', () => show(idx + 1));
+    dlg.querySelector('.lb-close')!.addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    });
+    dlg.addEventListener('close', () => {
+      document.documentElement.classList.remove('lb-open');
+      img.removeAttribute('src');
+      opener?.focus();
+    });
+
+    // deslizar en pantallas táctiles
+    let x0: number | null = null;
+    img.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    img.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) show(idx + (dx < 0 ? 1 : -1));
+    });
+  }
+</script>
+
+<style>
+  .lb { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(8 12 40 / 0.94); color: #fff; }
+  .lb::backdrop { background: rgb(8 12 40 / 0.6); }
+  .lb[open] { display: grid; grid-template-rows: auto 1fr; }
+  :global(html.lb-open) { overflow: hidden; }
+  .lb-top { display: flex; align-items: center; gap: 0.75rem; padding: max(0.75rem, env(safe-area-inset-top)) clamp(0.75rem, 3vw, 1.5rem) 0.5rem; }
+  .lb-count { margin: 0 auto 0 0; font-weight: 800; font-size: 0.9rem; opacity: 0.9; }
+  .lb-hd { --c: var(--yellow); --cd: var(--yellow-d); --fg: var(--navy); }
+  .lb figure { margin: 0; display: grid; grid-template-rows: 1fr auto; min-height: 0; padding: 0 clamp(0.5rem, 6vw, 5rem) max(0.75rem, env(safe-area-inset-bottom)); }
+  .lb-img { width: 100%; height: 100%; min-height: 0; object-fit: contain; touch-action: pan-y; transition: opacity 0.2s; }
+  .lb-img.loading { opacity: 0.35; }
+  .lb-cap { text-align: center; font-weight: 800; padding-top: 0.6rem; }
+  .lb-btn { width: 48px; height: 48px; border-radius: 16px; border: 2px solid rgb(255 255 255 / 0.25); background: rgb(255 255 255 / 0.1); color: #fff; display: grid; place-items: center; cursor: pointer; }
+  .lb-btn:hover, .lb-btn:focus-visible { background: var(--yellow); color: var(--navy); border-color: var(--yellow); }
+  .lb-prev, .lb-next { position: absolute; top: 50%; translate: 0 -50%; }
+  .lb-prev { left: clamp(0.4rem, 2vw, 1.2rem); }
+  .lb-next { right: clamp(0.4rem, 2vw, 1.2rem); }
+  .lb-prev :global(svg) { rotate: 90deg; }
+  .lb-next :global(svg) { rotate: -90deg; }
+  @media (max-width: 560px) {
+    .lb-hd { font-size: 0; gap: 0; padding: 0.5rem; min-width: 42px; }
+    .lb-hd :global(svg) { margin: 0; }
+    .lb-prev, .lb-next { top: auto; bottom: max(0.6rem, env(safe-area-inset-bottom)); translate: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lb-img { transition: none; } }
+</style>

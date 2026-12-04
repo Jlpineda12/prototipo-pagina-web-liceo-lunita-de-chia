@@ -61,6 +61,7 @@ export const NAV: NavItem[] = [
       { label: 'Himno Muyscanto', href: '/el-cole/#himno', desc: 'Escúchalo y canta', icon: 'music', theme: 'blue' },
       { label: 'Logros', href: '/el-cole/#logros', desc: 'Premios y reconocimientos', icon: 'award', theme: 'orange' },
       { label: 'Retos 2026', href: '/retos-2026/', desc: '28 metas institucionales', icon: 'flag', theme: 'purple' },
+      { label: 'Aliados y convenios', href: '/aliados/', desc: 'Universidades, NASA y doble titulación', icon: 'hands', theme: 'sky' },
     ],
   },
   {
@@ -78,6 +79,7 @@ export const NAV: NavItem[] = [
     href: '/noticias/',
     children: [
       { label: 'Noticias', href: '/noticias/', desc: 'Lo último del colegio', icon: 'file', theme: 'red' },
+      { label: 'Galería', href: '/galeria/', desc: 'Fotos de curso y vida escolar', icon: 'camera', theme: 'yellow' },
       { label: 'Festival de Bandas', href: '/festival-de-bandas/', desc: 'Ciudad de la Luna', icon: 'music', theme: 'purple' },
       { label: 'Cronograma', href: '/comunidad/#cronograma', desc: 'Próximos eventos', icon: 'calendar', theme: 'green' },
     ],

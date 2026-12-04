@@ -1,0 +1,160 @@
+---
+/**
+ * Galería «Vida Lunita»: álbumes de fotos reales + biblioteca fotográfica por año.
+ * - Sin JS: cada miniatura es un enlace a la foto grande (funciona siempre).
+ * - Con JS: visor accesible con <dialog> (GalleryLightbox).
+ * - Miniaturas WebP perezosas; la foto grande solo se descarga al abrirla.
+ */
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import PageHero from '@/components/PageHero.astro';
+import Sticker from '@/components/Sticker.astro';
+import Icon from '@/components/Icon.astro';
+import NextSteps from '@/components/NextSteps.astro';
+import PhotoGrid from '@/components/PhotoGrid.astro';
+import GalleryLightbox from '@/components/GalleryLightbox.astro';
+import { ALBUMS } from '@/data/galeria';
+import { LIBRARY, libraryCount } from '@/data/biblioteca';
+import { withFull, imageObjects } from '@/lib/gallery';
+
+const albums = await Promise.all(ALBUMS.map(async (a) => ({ ...a, photos: await withFull(a.photos, a.hd) })));
+const total = albums.reduce((n, a) => n + a.photos.length, 0);
+const libraryTotal = LIBRARY.reduce((n, y) => n + libraryCount(y), 0);
+
+const gallerySchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ImageGallery',
+  name: 'Galería del Liceo Lunita de Chía',
+  description: 'Fotos de curso 2026, robótica y ciencia, inclusión, aulas, banda marcial y biblioteca fotográfica del Liceo Lunita de Chía.',
+  url: new URL(Astro.url.pathname, Astro.site).href,
+  inLanguage: 'es-CO',
+  associatedMedia: albums.flatMap((a) => imageObjects(a.photos, Astro.site)),
+  hasPart: LIBRARY.map((y) => ({
+    '@type': 'ImageGallery',
+    name: `Biblioteca fotográfica ${y.year}`,
+    url: new URL(`/galeria/${y.year}/`, Astro.site).href,
+  })),
+};
+---
+
+<Base
+  title="Galería de fotos: vida escolar en Lunita"
+  description="Fotos reales del Liceo Lunita de Chía: fotos de curso 2026 en alta resolución, robótica, inclusión, aulas, banda marcial y la biblioteca fotográfica 2024–2026."
+  breadcrumbs={[{ name: 'Vida escolar', href: '/noticias/' }, { name: 'Galería', href: '/galeria/' }]}
+  schema={gallerySchema}
+>
+  <PageHero
+    kicker="Vida Lunita"
+    title='Galería <span class="hl">de fotos</span>'
+    lead={`${total + libraryTotal} fotos reales de nuestros estudiantes, aulas, salidas y proyectos. Toca cualquier foto para verla en grande.`}
+    crumbs={[{ name: 'Vida escolar', href: '/noticias/' }, { name: 'Galería', href: '/galeria/' }]}
+    theme="t-yellow"
+    pose="celebra"
+  >
+    <nav class="albums-nav" aria-label="Álbumes de la galería">
+      <ul>
+        {albums.map((a) => (
+          <li><a class={`chip-link ${a.theme}`} href={`#${a.id}`}><Sticker name={a.icon} size={26} tile={false} /> {a.title}</a></li>
+        ))}
+        <li><a class="chip-link t-orange" href="#biblioteca"><Sticker name="camera" size={26} tile={false} /> Biblioteca por año</a></li>
+      </ul>
+    </nav>
+  </PageHero>
+
+  {albums.map((a, ai) => (
+    <section id={a.id} class:list={['section album', a.theme, { 'bg-2': ai % 2 === 1 }]} aria-labelledby={`${a.id}-title`}>
+      <div class="wrap">
+        <header class="album-head">
+          <Sticker name={a.icon} size={52} />
+          <div>
+            <h2 id={`${a.id}-title`}>{a.title}</h2>
+            <p>{a.intro}</p>
+          </div>
+          <span class="count">{a.photos.length} fotos</span>
+        </header>
+        <PhotoGrid photos={a.photos} album={a.title} hd={a.hd} eager={ai === 0 ? 2 : 0} />
+      </div>
+    </section>
+  ))}
+
+  <section id="biblioteca" class:list={['section album t-orange', { 'bg-2': albums.length % 2 === 1 }]} aria-labelledby="biblioteca-title">
+    <div class="wrap">
+      <header class="album-head">
+        <Sticker name="camera" size={52} />
+        <div>
+          <h2 id="biblioteca-title">Biblioteca fotográfica</h2>
+          <p>Salidas pedagógicas, ferias de ciencia, cultura y celebraciones: una selección de los mejores momentos de cada año.</p>
+        </div>
+        <span class="count">{libraryTotal} fotos</span>
+      </header>
+      <ul class="years">
+        {LIBRARY.map((y) => {
+          const cover = y.events[0].photos[0];
+          return (
+            <li class={`year card ${y.theme}`}>
+              <a href={`/galeria/${y.year}/`} class="year-link">
+                <Image src={cover.src} alt="" widths={[360, 540, 720]} sizes="(min-width: 960px) 30vw, (min-width: 640px) 46vw, calc(100vw - 32px)" format="webp" quality={62} loading="lazy" />
+                <span class="year-body">
+                  <span class="year-num">{y.year}</span>
+                  <span class="year-meta">{y.events.length} eventos · {libraryCount(y)} fotos</span>
+                  <span class="year-intro">{y.intro}</span>
+                  <span class="year-go">Ver álbum {y.year} <Icon name="arrow" /></span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section privacy" aria-label="Uso de las fotos">
+    <div class="wrap note card t-sky">
+      <Sticker name="shield" size={44} />
+      <p>Las fotos se publican con autorización de las familias y sin nombres de los estudiantes. Si necesitas que retiremos una imagen, <a href="/contacto/">escríbenos</a> y lo hacemos de inmediato.</p>
+    </div>
+  </section>
+
+  <NextSteps items={['noticias', 'bandas', 'admisiones']} />
+
+  <GalleryLightbox />
+</Base>
+
+<style>
+  /* Navegación por álbumes */
+  .albums-nav ul { list-style: none; margin: 1.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip-link {
+    display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; padding: 0.35rem 0.9rem 0.35rem 0.5rem;
+    border-radius: 14px; background: #fff; border: 2px solid var(--line); box-shadow: 0 3px 0 var(--line);
+    color: var(--navy); font-weight: 800; font-size: 0.88rem; text-decoration: none; transition: transform 0.15s, border-color 0.15s;
+  }
+  .chip-link:hover, .chip-link:focus-visible { transform: translateY(-2px); border-color: var(--c); }
+
+  /* Encabezado de álbum */
+  .album { scroll-margin-top: calc(var(--header-h) + 1rem); }
+  .album-head { display: flex; align-items: center; gap: 1rem; margin-bottom: clamp(1.2rem, 3vw, 2rem); }
+  .album-head h2 { font-size: var(--step-3); margin: 0; }
+  .album-head p { margin: 0.2rem 0 0; color: var(--muted); max-width: 60ch; }
+  .album-head .count { margin-left: auto; flex: none; padding: 0.3rem 0.75rem; border-radius: 10px; background: var(--l); color: var(--ct); font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  @media (max-width: 640px) { .album-head { flex-wrap: wrap; } .album-head .count { margin-left: 0; } }
+
+  /* Biblioteca por año */
+  .years { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.9rem, 2vw, 1.4rem); grid-template-columns: 1fr; }
+  @media (min-width: 640px) { .years { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 960px) { .years { grid-template-columns: repeat(3, 1fr); } }
+  .year { padding: 0; overflow: hidden; }
+  .year-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+  .year-link :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: transform 0.35s var(--ease); }
+  .year-link:hover :global(img), .year-link:focus-visible :global(img) { transform: scale(1.04); }
+  .year-body { display: flex; flex-direction: column; gap: 0.35rem; padding: 1rem 1.2rem 1.2rem; flex: 1; position: relative; background: #fff; }
+  .year-num { font-size: var(--step-3); font-weight: 900; line-height: 1; color: var(--navy); }
+  .year-meta { font-weight: 800; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ct); }
+  .year-intro { color: var(--ink-2); font-size: 0.95rem; }
+  .year-go { margin-top: auto; padding-top: 0.4rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 800; color: var(--navy); }
+  .year-link:hover .year-go, .year-link:focus-visible .year-go { text-decoration: underline; text-underline-offset: 3px; }
+
+  .note { display: flex; align-items: center; gap: 1rem; max-width: 860px; }
+  .note p { margin: 0; color: var(--ink-2); }
+  .privacy { padding-block: 0 var(--section); }
+  @media (prefers-reduced-motion: reduce) { .chip-link, .year-link :global(img) { transition: none; } }
+</style>

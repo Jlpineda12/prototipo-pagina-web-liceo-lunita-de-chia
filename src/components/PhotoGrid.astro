@@ -1,0 +1,63 @@
+---
+/**
+ * Rejilla de fotos de la galería.
+ * Sin JS, cada miniatura es un enlace a la foto grande; con JS la abre GalleryLightbox.
+ * Los colores salen del tema de la sección (--l, --c).
+ */
+import { Image } from 'astro:assets';
+import type { PhotoWithFull } from '@/lib/gallery';
+
+interface Props {
+  photos: PhotoWithFull[];
+  /** Nombre del álbum que muestra el visor («Álbum · 2 de 8»). */
+  album: string;
+  /** Fotos de curso: completas, sin recorte, en dos columnas. */
+  hd?: boolean;
+  /** Cuántas fotos cargar sin espera (solo la primera rejilla visible). */
+  eager?: number;
+  /** false: el rótulo queda solo para lectores de pantalla (p. ej., cuando repite el título del evento). */
+  caps?: boolean;
+}
+const { photos, album, hd = false, eager = 0, caps = true } = Astro.props;
+---
+
+<ul class:list={['grid-photos', { hd, 'no-caps': hd || !caps }]} data-album={album}>
+  {photos.map((p, i) => (
+    <li>
+      <a class="ph" href={p.full} data-lb data-caption={p.caption}>
+        <Image
+          src={p.src}
+          alt={p.alt}
+          widths={hd ? [480, 720, 960] : [320, 480, 640]}
+          sizes={hd ? '(min-width: 960px) 46vw, calc(100vw - 32px)' : '(min-width: 1100px) 23vw, (min-width: 720px) 31vw, 46vw'}
+          format="webp"
+          quality={hd ? 74 : 64}
+          loading={i < eager ? 'eager' : 'lazy'}
+        />
+        <span class="cap">{p.caption}</span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .grid-photos { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(0.6rem, 1.4vw, 1rem); grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 720px) { .grid-photos { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1100px) { .grid-photos { grid-template-columns: repeat(4, 1fr); } }
+  .grid-photos.hd { grid-template-columns: 1fr; }
+  @media (min-width: 720px) { .grid-photos.hd { grid-template-columns: repeat(2, 1fr); } }
+
+  .ph { position: relative; display: block; border-radius: 18px; overflow: hidden; background: var(--l); border: 2px solid var(--line); border-bottom-width: 5px; transition: transform 0.2s var(--ease), border-color 0.2s; }
+  .ph:hover, .ph:focus-visible { transform: translateY(-3px); border-color: var(--c); }
+  .ph :global(img) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .hd .ph :global(img) { aspect-ratio: auto; object-fit: contain; }
+  .ph .cap {
+    position: absolute; left: 0.5rem; bottom: 0.5rem; max-width: calc(100% - 1rem);
+    padding: 0.25rem 0.6rem; border-radius: 10px; background: rgb(15 23 71 / 0.82); color: #fff;
+    font-size: 0.78rem; font-weight: 800; line-height: 1.3;
+  }
+  @media (max-width: 560px) { .ph .cap { font-size: 0.7rem; left: 0.35rem; bottom: 0.35rem; } }
+  /* Fotos de curso (el rótulo tapa caras) o rótulo repetido: solo para lectores de pantalla. */
+  .no-caps .ph .cap { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0; }
+  @media (prefers-reduced-motion: reduce) { .ph { transition: none; } }
+</style>
